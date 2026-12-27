@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>First foods</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#2c1318">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#1d1013);--ink:light-dark(#2c1318,#fbeee6);--soft:light-dark(#6d4a50,#d3b3ab);
+--hero:light-dark(#ffb938,#54290a);--heroink:light-dark(#2c1318,#ffeccb);
+--beet:light-dark(#9c1450,#ff8bb6);--onbeet:light-dark(#fff,#2c0716);
+--tint:light-dark(#fff1d3,#33190f);--line:light-dark(#e4cfc2,#573a35);
+--edge:light-dark(#8f6c64,#a98a82);
+--warn:light-dark(#fde3df,#561c18);--red:light-dark(#a81616,#ffb0a5)}
+*{box-sizing:border-box;min-width:0}
+@supports (-webkit-touch-callout:none){html{font:-apple-system-body}body{font-size:1rem!important}} /* iPhone text-size setting */
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Mukta,"Nirmala UI",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Baloo 2",Mukta,"Nirmala UI",sans-serif;line-height:1.1;margin:0;overflow-wrap:break-word}
+h1{font-size:clamp(2.125rem,7vw,3.25rem)}h2{font-size:1.75rem}h3{font-size:1.25rem}
+p{margin:0;max-width:68ch}a{color:var(--beet)}[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+button,input,select,textarea{font:inherit;font-size:1rem;color:inherit}
+button{cursor:pointer;min-height:44px;border:1.5px solid var(--edge);background:var(--bg);border-radius:12px;padding:8px 16px;font-weight:600}
+button.main{background:var(--beet);color:var(--onbeet);border-color:var(--beet)}
+button.link{background:none;border:0;padding:8px 0;color:var(--beet);text-decoration:underline;text-underline-offset:3px}
+button:active,.opt label:active span{transform:scale(.96);filter:brightness(.88)}
+@media(hover:hover){button:hover{border-color:var(--ink)}}
+h1:focus,h2:focus{outline:0}
+:focus-visible{outline:3px solid var(--beet);outline-offset:2px}
+input[type=text],input[type=search],input[type=date],select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--edge);border-radius:12px;background:var(--bg)}
+small,.small{font-size:0.9375rem;color:var(--soft)}
+.draft{background:var(--ink);color:var(--bg);font-size:0.875rem;padding:calc(6px + env(safe-area-inset-top)) 0 6px}
+.hero{background:var(--hero);color:var(--heroink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:20px 40px;align-items:center;padding-block:28px}
+.hero p{margin:12px 0 18px;font-size:1.125rem}
+.thali{position:relative;width:min(100%,400px);aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle,#f1efec 0 60%,#c5c1bd 63%,#f8f6f3 67%,#aaa6a2 71%);box-shadow:0 14px 26px #0004}
+.thali{container-type:inline-size}.bowl{position:absolute;overflow-wrap:break-word;width:35%;background:none;border:0;padding:0;color:#2c1318;text-align:center;line-height:1.1;font-size:min(.9375rem,6cqw)}
+.bowl i{display:block;aspect-ratio:1;border-radius:50%;border:7px solid #d8d4d0;box-shadow:0 5px 9px #0005,inset 0 5px 9px #0005;margin-bottom:5px;background:radial-gradient(circle at 38% 34%,#fff6,#fff0 42%),var(--c)}
+.bowl:nth-child(1){left:32.5%;top:9%}.bowl:nth-child(2){left:14%;top:47%}.bowl:nth-child(3){right:14%;top:47%}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1.5px solid var(--edge);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px;padding-block:6px}
+nav button{flex:1 0 auto;border:0;padding:5px 8px;display:flex;flex-direction:column;align-items:center;font-size:min(.875rem,20px);line-height:1.3}
+nav svg{width:min(1.6rem,32px);height:min(1.6rem,32px);fill:currentColor}
+nav button[aria-current=page]{background:var(--tint);color:var(--beet);font-weight:700}
+section{padding:28px 0}section>.wrap>*+*{margin-top:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}
+.sugs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16.875rem),1fr));gap:14px}
+.sug{background:var(--tint);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}.sug .row{margin-top:auto}
+.why{font-weight:700;color:var(--beet)}
+.alert{background:var(--warn);border-radius:16px;padding:14px 18px}.alert b,.err{color:var(--red)}.alert p+p{margin-top:6px}
+.meals{list-style:none;padding:0}.meals li{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.meals .grow{flex:1 1 9rem}.pic{flex:none;display:block;width:min(3.25rem,72px);aspect-ratio:1;padding:4px;border-radius:14px;background:#fdf0dc}.pic svg{display:block;width:100%;height:100%}.pic.big{width:min(6rem,120px)}.top{display:flex;gap:12px;justify-content:space-between;align-items:center}.pick{display:inline-flex;align-items:center;gap:6px}.pick .pic{width:min(1.75rem,40px);padding:2px;border-radius:8px}
+.day{margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border-radius:99px;padding:6px 14px}.chips button[aria-pressed=true]{background:var(--tint);border-color:var(--beet);box-shadow:inset 0 0 0 1px var(--beet);color:var(--ink);font-weight:700}.chips button[aria-pressed=true]::before,.opt input:checked+span::before{content:"✓ ";content:"✓ " / "";color:var(--beet)}
+.foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14.375rem),1fr));gap:10px}
+.food{display:flex;gap:12px;align-items:center;text-align:left;font-weight:400;padding:12px}.food b{display:block;line-height:1.2}
+.bar{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:5px 0}.bar span{flex:0 1 7.5rem}.bar span:last-child{flex:0 0 4rem}.bar i{flex:1 1 6rem;height:16px;border-radius:9px;background:var(--tint);overflow:hidden}.bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--beet);border-radius:9px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18.75rem),1fr));gap:36px}.two>div>*+*{margin-top:12px}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(2.6rem,1fr));gap:6px;text-align:center}.week i{display:grid;place-items:center;aspect-ratio:1;max-height:60px;width:100%;border-radius:12px;background:var(--tint);font-style:normal;font-weight:700}.week .on{background:var(--beet);color:var(--onbeet)}
+.alls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.375rem),1fr));gap:10px}.alls div{border:1.5px solid var(--edge);border-radius:14px;padding:10px 14px}.alls .on{background:var(--tint);border-color:var(--hero)}.alls .bad{background:var(--warn)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.375rem),1fr));gap:10px;padding:0;list-style:none}.steps li{background:var(--tint);border-radius:14px;padding:12px 14px}.steps .now{background:var(--hero);color:var(--heroink)}.steps .now small{color:inherit}
+dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);width:min(600px,calc(100vw - 20px));max-height:92dvh;padding:22px;overflow:auto}
+dialog::backdrop{background:#1d1013b0}dialog form>*+*,dialog .stack>*+*{margin-top:16px}
+fieldset{border:0;padding:0;margin:0}legend,label.l{font-weight:700;padding:0;margin-bottom:6px;display:block}
+.opt{display:flex;flex-wrap:wrap;gap:8px}.opt label{position:relative;cursor:pointer}.opt input{position:absolute;opacity:0;inset:0}.opt span{display:block;padding:9px 14px;min-height:44px;border:1.5px solid var(--edge);border-radius:12px}.opt input:checked+span{background:var(--tint);border-color:var(--beet);box-shadow:inset 0 0 0 1px var(--beet);color:var(--ink);font-weight:700}.opt input:focus-visible+span{outline:3px solid var(--beet);outline-offset:2px}
+.foot{position:sticky;bottom:-22px;background:var(--bg);padding:12px 0;margin-bottom:-22px}
+#toast{position:fixed;left:50%;bottom:calc(5.8rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 18px;display:flex;gap:14px;align-items:center;z-index:9;width:max-content;max-width:calc(100vw - 24px)}#toast button{background:none;border:0;padding:0;text-decoration:underline}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:18px}.hero h1{font-size:1.75rem}.hero p{margin:8px 0 14px;font-size:1.0625rem}.thali{width:min(64vw,240px)}.bowl{width:31%}.bowl:nth-child(1){left:34.5%}.bowl:nth-child(2){left:16%}.bowl:nth-child(3){right:16%}.bowl i{border-width:4px;margin-bottom:3px}section{padding:20px 0}section .between h2{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<div class="draft"><div class="wrap" id="status" role="status">Draft: entries are saved in this browser only.</div></div>
+<div id="fatal" class="alert" role="alert" hidden></div>
+<main id="app"></main>
+<nav aria-label="Main"><div class="wrap">
+<button data-act="tab" data-v="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11h20a10 10 0 0 1-6 9v1H8v-1a10 10 0 0 1-6-9zM8 3h2v6H8zM13 3h2v6h-2z"/></svg>Today</button><button data-act="tab" data-v="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4v4H3zM9 4h12v4H9zM3 10h4v4H3zM9 10h12v4H9zM3 16h4v4H3zM9 16h12v4H9z"/></svg>Log</button><button data-act="tab" data-v="foods"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c4-3 9-1 9 5 0 5-4 10-7 10-1 0-1-.5-2-.5s-1 .5-2 .5c-3 0-7-5-7-10 0-6 5-8 9-5zM12 6c0-3 2-5 5-5 0 3-2 5-5 5z"/></svg>Foods</button><button data-act="tab" data-v="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5v8H3zM9.500 8h5v13h-5zM16 3h5v18h-5z"/></svg>Progress</button>
+</div></nav>
+<dialog id="dlg" aria-labelledby="dlgtitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="restore" accept=".json,application/json" hidden>
+<script>
+{
+/* ---------- food guide ----------
+id | name | other names | category | colour | allergen | iron (animal/plant) | min month | first food | Indian | 6-8 months | 9-11 months | 12+ months | choking note ("High: ", "Some: ", or empty) | tip */
+const RAW = `
+ragi|Ragi|finger millet, kezhvaragu, nachni|grain|#8d5a4a|||6|1|1|Cook ragi milk or fine flour into a smooth porridge that holds on the spoon.|Thick porridge, or soft strips of ragi dosa.|Soft ragi roti, dosa or idli with family food.||Straining removes much of the fibre. Finely sieved flour, well cooked, keeps more of the grain.
+rice|Rice|arisi, chawal|grain|#f1ead9|||6|1|1|Cook very soft and mash with dal water or her usual milk.|Soft mashed rice with dal and vegetables.|Soft rice with family dal or kuzhambu, before salt and chilli.||Rotate with ragi, oats and other grains instead of serving rice at every meal.
+oats|Oats|oatmeal|grain|#dcc39a|||6|1|0|Fine oats cooked into a smooth, thick porridge.|Thicker porridge with mashed fruit.|Porridge, or soft oat pancake pieces.||Choose plain oats without sugar. Oats are often processed near wheat.
+sooji|Sooji|rava, semolina|grain|#efd9a0|wheat||6||1|Thin, well-cooked kichadi without salt.|Soft upma with finely cooked vegetables.|Soft upma or rava idli.||Contains wheat.
+dalia|Broken wheat|dalia, godhumai rava|grain|#c99a5b|wheat||6||1|Pressure cook until very soft, then mash.|Soft dalia khichdi with vegetables.|Dalia khichdi with dal or chicken.||Contains wheat.
+poha|Poha|aval, flattened rice|grain|#efe6cf|||6||1|Soak, cook soft and mash with fruit.|Soft cooked poha, lightly mashed.|Soft poha without whole peanuts.|Some: dry flakes can stick or be breathed in. Always soak and cook until soft.|
+bajra|Bajra|pearl millet, kambu|grain|#a49b80||plant|6||1|Fine flour cooked into smooth porridge.|Thick porridge or soft khichdi.|Soft bajra roti pieces with dal.||Pair with a vitamin C food such as tomato or guava.
+idli|Idli|steamed rice and urad cake|grain|#f7f1e4|||6||1|Mash with warm water or thin unsalted dal.|Soft finger-length strips with thin dal.|Small idli pieces with mild sambar.|Some: dry idli can clump. Keep it moist and serve small amounts.|Make a small batch without salt for her.
+dosa|Dosa|rice and urad crepe|grain|#d99c4c|||6||1|Soften a plain piece in dal and mash.|Soft strips, not the crisp edges.|Soft pieces with dal or chutney without chilli.|Some: crisp edges can be hard to manage. Serve the soft middle.|
+chapati|Chapati|roti, phulka|grain|#d8b27c|wheat||8||1|Wait until about 8 months, then soak soft in dal and mash.|Soak small, thin pieces in dal.|Soft strips with vegetables or dal.|Some: dry chapati forms a sticky lump. Soften it in dal.|Contains wheat.
+quinoa|Quinoa||grain|#d9c79d||plant|6||0|Rinse, cook very soft and mash.|Soft quinoa mixed with vegetables.|Quinoa khichdi or soft patties.||
+moong|Moong dal|pasi paruppu, split mung|dal|#eecb4e||plant|6|1|1|Cook until it collapses, then whisk smooth.|Thick dal or soft khichdi.|Family dal before salt and chilli.||Pair with tomato, pumpkin or another vegetable rich in vitamin C to help her absorb the iron.
+masoor|Masoor dal|red lentil|dal|#e88b4d||plant|6|1|1|Cook very soft and whisk smooth.|Thick dal mashed into rice.|Family dal before salt and chilli.||Cooks quickly and mashes without straining.
+toor|Toor dal|thuvaram paruppu, arhar|dal|#e5b13a||plant|6||1|Pressure cook and whisk smooth.|Thick dal with rice and vegetables.|Mild sambar before salt and chilli.||
+chana|Chickpeas|kondai kadalai, chana|dal|#d6ab62||plant|6||1|Cook very soft, skin and blend smooth.|Mash well, or flatten each skinned chickpea.|Flatten each chickpea, or serve as soft patties.|High: whole chickpeas can block the airway. Mash or flatten every one.|
+rajma|Rajma|kidney beans|dal|#8c3a35||plant|6||1|Soak, boil fully, skin and mash smooth.|Mash well or flatten each bean.|Flattened, very soft beans.|Some: whole beans can be hard to manage. Mash or flatten.|Soak overnight and boil fully until soft. Undercooked rajma can make her sick.
+tofu|Tofu|soya paneer|dal|#f2ead8|soy|plant|6||0|Mash soft tofu smooth.|Soft finger-length strips.|Small soft cubes in curry.||Contains soy.
+peas|Green peas|pattani, matar|dal|#7fae4a||plant|6||1|Cook soft and blend. Press through a sieve if skins remain.|Mash or flatten each pea.|Flatten cooked peas.|Some: whole peas are round. Flatten or mash them.|
+pumpkin|Yellow pumpkin|parangikai, manjal poosani, kaddu|veg|#f39a1e|||6|1|1|Steam and mash smooth.|Soft steamed wedges or chunky mash.|Soft pieces in kootu or sambar.||Steamed pumpkin is usually soft enough to mash without straining.
+sweetpotato|Sweet potato|sakkaravalli kizhangu, shakarkandi|veg|#e07b45|||6|1|1|Steam and mash smooth, thinning with her usual milk.|Soft finger-length wedges or lumpy mash.|Soft cubes or wedges.|Some: thick, dry mash can stick. Keep it moist.|
+carrot|Carrot|gajar|veg|#f07d1c|||6|1|1|Steam until very soft and mash smooth.|Very soft steamed sticks that squash between fingers.|Soft cooked pieces, or finely grated raw.|High: raw carrot is hard. Cook until it squashes easily, or grate finely.|
+beetroot|Beetroot|chukandar|veg|#96184a|||6||1|Steam until soft and mash smooth.|Soft wedges or grated and cooked.|Soft cooked pieces or poriyal.|Some: firm pieces are hard to chew. Cook until very soft.|It can turn urine and stools pink or red.
+potato|Potato|urulai kizhangu, aloo|veg|#e6cf8e|||6||1|Boil and mash with plenty of liquid.|Soft wedges or moist mash.|Soft pieces in curry.|Some: dry mash can stick. Keep it moist.|
+bottlegourd|Bottle gourd|sorakkai, lauki|veg|#b8d48a|||6|1|1|Peel, steam and mash.|Soft pieces mixed into dal.|Soft pieces in kootu or curry.||
+ridgegourd|Ridge gourd|peerkangai, turai|veg|#8bb15f|||6||1|Peel, remove large seeds, steam and mash.|Soft pieces in dal.|Soft pieces in kootu.||
+spinach|Spinach|palak, pasalai keerai|veg|#3f7f3a|||6||1|Cook well and blend into dal or khichdi.|Finely chopped and cooked into dal.|Chopped in dal or soft paratha.|Some: whole leaves can cling to the mouth. Chop finely.|Cook fresh and don't store leftovers for long.
+amaranth|Amaranth leaves|thandu keerai, chaulai|veg|#8e3f5e||plant|6||1|Cook well and blend into dal.|Finely chopped into dal or rice.|Mild keerai masiyal before salt.|Some: whole leaves can cling to the mouth. Chop finely.|Cook fresh and don't store leftovers for long.
+drumstickleaf|Moringa leaves|murungai keerai|veg|#4d8a3c||plant|6||1|Strip from stems, cook soft and blend into dal.|Finely chopped in dal or ragi dosa.|Mixed into dal, rice or adai.|Some: remove every stem and chop finely.|
+cauliflower|Cauliflower|gobi|veg|#efe6cd|||6||1|Steam very soft and mash.|Soft florets with a stem to hold.|Soft florets in mild curry.|Some: firm stems are hard to chew. Steam until they squash.|
+broccoli|Broccoli||veg|#4f9440|||6||0|Steam very soft and mash.|Soft florets with a stem to hold.|Soft florets.|Some: firm stems are hard to chew. Steam until they squash.|
+beans|Green beans|french beans|veg|#5f9b43|||6||1|Steam very soft and blend. Remove strings.|Soft whole beans split lengthwise.|Finely cut poriyal.|Some: stringy pieces are hard to chew. Remove strings and cook well.|
+okra|Okra|vendakkai, bhindi|veg|#6d9c45|||6||1|Steam, remove large seeds and mash.|Soft pieces split lengthwise.|Soft cooked pieces.||
+tomato|Tomato|thakkali|veg|#d9382b|||6||1|Peel, deseed and cook into dal.|Cooked soft, or thin ripe wedges.|Thin wedges. Quarter cherry tomatoes lengthwise.|High: whole cherry tomatoes can block the airway. Quarter them lengthwise.|Acid can cause a harmless mild rash around the mouth. Spreading hives are different.
+corn|Sweet corn|makka cholam|veg|#f4c631|||6||1|Cook, blend and sieve out the skins.|Flattened soft kernels, or creamed corn.|Flattened kernels.|Some: loose kernels are small and firm. Flatten or cream them.|
+cucumber|Cucumber|vellarikkai, kheera|veg|#a9cf86|||9||1|Wait until about 9 months.|Peeled and finely grated.|Very thin slices or grated.|High: firm raw pieces can break off. Grate or slice very thinly.|
+banana|Banana|vazhaipazham, kela|fruit|#f3d55b|||6|1|1|Mash a ripe banana.|Soft finger-length spears.|Small soft pieces.||
+apple|Apple|seb|fruit|#d8584a|||6|1|0|Peel, steam until soft and mash.|Soft steamed wedges.|Thin slices, grated, or steamed.|High: raw apple is hard. Steam it soft, or grate it finely.|
+pear|Pear|perikkai, nashpati|fruit|#c9cf6a|||6|1|0|Peel, steam and mash.|Very ripe or steamed wedges.|Thin ripe slices.|Some: firm pear is hard to chew. Use very ripe or steamed fruit.|
+papaya|Ripe papaya|pappali, papita|fruit|#f58a45|||6|1|1|Mash ripe papaya. Remove all seeds.|Soft finger-length pieces.|Small soft pieces.||
+mango|Ripe mango|mambazham, aam|fruit|#ffa62b|||6||1|Mash ripe pulp. Remove fibres.|Soft ripe strips.|Small ripe pieces.|Some: slippery pieces can slide back. Mash, or offer long strips.|
+avocado|Avocado|butter fruit|fruit|#a9c25d|||6|1|0|Mash ripe avocado smooth.|Ripe spears.|Small pieces, or spread on soft chapati.||
+chikoo|Chikoo|sapota|fruit|#b07a4a|||6||1|Peel, remove every seed and mash.|Soft ripe pieces without seeds.|Small soft pieces without seeds.|Some: remove every seed before serving.|
+guava|Guava|koyya, amrood|fruit|#f0a08f|||6||1|Steam, mash and sieve out the seeds.|Soft ripe pulp without seeds.|Thin ripe slices without hard seeds.|Some: raw guava and its seeds are hard. Use soft pulp.|Rich in vitamin C, so it pairs well with dal and ragi.
+watermelon|Watermelon|tharboosani, tarbooz|fruit|#ee4f56|||6||1|Finely mash deseeded flesh.|Thin deseeded strips.|Small thin pieces without seeds.|Some: remove seeds and avoid large firm chunks.|
+orange|Orange|orange, mosambi|fruit|#ff9420|||6||1|Mash pulp with all membrane and seeds removed.|Small pieces of peeled segment.|Peeled segments cut small.|Some: membranes are tough. Remove skin, membrane and seeds.|Acid can cause a harmless mild rash around the mouth. Spreading hives are different.
+grapes|Grapes|thirachai, angoor|fruit|#7a3f79|||6||1|Peel, deseed and mash fully.|Quarter lengthwise and remove seeds.|Quarter lengthwise. Keep doing this until at least age 4 to 5.|High: whole grapes can block the airway. Always quarter lengthwise.|
+pomegranate|Pomegranate|mathulai, anar|fruit|#b51e3c|||6||1|Crush and sieve. Stir a spoon into porridge.|Crushed pulp without hard seeds.|Flattened arils in curd or porridge.|Some: arils are small with hard seeds. Crush or flatten them.|
+blueberry|Blueberries||fruit|#4c5a9c|||6||0|Cook or mash fully.|Squash each berry flat.|Squash or quarter each berry.|High: whole berries are round and firm. Squash each one.|
+strawberry|Strawberries||fruit|#e2394a|||6||0|Mash ripe berries.|Large soft berries, thinly sliced.|Thin slices.|Some: firm berries are hard to chew. Use ripe ones and slice thinly.|
+dates|Dates|pericham pazham, khajoor|fruit|#6f3b22|||6||1|Soak, remove the stone, blend and sieve. Use a small amount.|Smooth paste stirred into porridge.|Paste, or very finely chopped.|High: whole dates are sticky. Always soak and make a paste.|Naturally very sweet. Use a little for flavour and not at every meal.
+egg|Egg|muttai, anda|meat|#f6c944|egg|animal|6||1|Hard boil, then mash the white and yolk with her usual milk or water.|Strips of fully cooked omelette.|Fully cooked egg in any soft form.|Some: dry yolk can stick. Mash with liquid.|Cook until both white and yolk are firm.
+chicken|Chicken|kozhi|meat|#dba46f||animal|6||1|Cook through, then blend smooth with broth.|Finely minced or shredded, kept moist.|Small, soft, shredded pieces.|Some: dry chunks are hard to chew. Shred or mince and keep moist.|Thigh meat has more iron and stays softer than breast. Remove all bone.
+mutton|Mutton|aattu kari, goat|meat|#8a4637||animal|6||1|Pressure cook until very soft and blend with broth.|Finely minced keema, kept moist.|Soft keema or finely shredded meat.|High: chewy chunks can block the airway. Mince or shred finely.|One of the richest iron foods on this list. Remove every bone.
+rohu|Rohu|freshwater fish|meat|#d8bba4|fish|animal|6||1|Steam, check for bones by hand and mash.|Soft boneless flakes.|Boneless flakes with rice.|High: rohu has many fine bones. Flake by hand and check twice.|Contains fish.
+sardine|Sardine|mathi|meat|#8da3b3|fish|animal|6||1|Cook through, remove bones and mash.|Soft boneless flakes.|Boneless flakes with rice.|High: fine bones. Flake by hand and check twice.|Contains fish. A low-mercury choice. Use fresh, not dried and salted.
+salmon|Salmon||meat|#f28c72|fish|animal|6||0|Cook through, remove bones and mash.|Large soft flakes.|Soft flakes with rice or potato.|High: check by hand for bones.|Contains fish. A low-mercury choice.
+prawn|Prawns|eral, jhinga|meat|#f3a083|shellfish|animal|6||1|Cook through, peel, devein and blend smooth.|Very finely minced.|Finely chopped.|High: whole prawns are rubbery. Mince or chop finely.|Contains shellfish.
+curd|Curd|thayir, dahi, yogurt|dairy|#fbf7ec|milk||6||1|Plain, unsweetened, full-fat curd on a spoon.|Curd with mashed fruit or soft rice.|Curd rice before salt.||Contains milk. Use curd made from pasteurised or boiled milk.
+paneer|Paneer|fresh cheese|dairy|#f8efdb|milk||6||1|Mash soft fresh paneer with vegetables.|Crumbled, or soft thin strips.|Small soft pieces.|Some: firm cubes are rubbery. Crumble or slice thinly.|Contains milk. Use pasteurised, unsalted paneer.
+peanut|Peanut|nilakadalai, groundnut|nut|#c98f4e|peanut||6||1|Mix about half a teaspoon of smooth, plain peanut butter with warm water or porridge until runny.|Thinned peanut butter or fine powder in porridge.|Thin smear on soft chapati, or powder in food.|High: never give whole nuts or thick spoonfuls. Whole nuts wait until age 5.|Speak to her doctor first if she has severe eczema or an egg allergy.
+almond|Almond|badam|nut|#c08a5a|treenut||6||1|Stir a little fine powder into porridge.|Fine powder in porridge or curd.|Powder, or thinned smooth almond butter.|High: never give whole or chopped nuts. Whole nuts wait until age 5.|Contains tree nuts.
+cashew|Cashew|mundhiri, kaju|nut|#ead7ae|treenut||6||1|Stir a little smooth paste or fine powder into food.|Smooth paste in vegetables or porridge.|Paste in a mild curry.|High: never give whole or chopped nuts. Whole nuts wait until age 5.|Contains tree nuts.
+walnut|Walnut|akhrot|nut|#9c6e49|treenut||6||0|Stir a little fine powder into porridge.|Fine powder in fruit or porridge.|Fine powder in soft pancakes.|High: never give whole or chopped nuts. Whole nuts wait until age 5.|Contains tree nuts.
+sesame|Sesame|ellu, til|nut|#dcc7a1|sesame|plant|6||1|Stir a little smooth sesame paste into dal or porridge.|Thinned paste in vegetables.|Thin smear on soft chapati or dosa.|Some: thick paste is sticky. Thin it well.|
+coconut|Coconut|thengai|nut|#f8f4ea|||6||1|Stir a little fresh coconut milk into vegetables.|Coconut milk, or very finely ground coconut.|Finely ground chutney without chilli.|High: raw chunks are very hard. Use coconut milk or grind finely.|`;
+const FOODS = RAW.trim().split("\n").map(l => {
+  const [id,name,also,cat,color,allergen,iron,min,first,indian,p6,p9,p12,risk,tip] = l.split("|");
+  return {id,name,also,cat,color,allergen,iron,min:+min,first:!!first,indian:!!indian,prep:[p6,p9,p12],risk,tip};
+});
+const CATS = {grain:"Grains",dal:"Dals and beans",veg:"Vegetables",fruit:"Fruit",meat:"Meat, fish, egg",dairy:"Dairy",nut:"Nuts and seeds"};
+const ALLERGENS = {egg:"Egg",peanut:"Peanut",milk:"Milk",wheat:"Wheat",fish:"Fish",sesame:"Sesame",treenut:"Tree nuts",soy:"Soy",shellfish:"Shellfish"};
+const AMOUNTS = ["A taste","A few spoons","Half a bowl","A full bowl"];
+const TEXTURES = ["Strained","Smooth, not strained","Mashed","Lumpy","Finger food"];
+const LIKED = ["Enjoyed it","Unsure","Refused"];
+const REACT = {none:"None seen",mild:"Mild",severe:"Serious"};
+
+/* ---------- food pictures ----------
+   Simple drawings on a 48 x 48 grid. Shapes share one thin outline, set in pic(). */
+const PICS = (() => {
+  const p = (d,f,x = "") => `<path d="${d}" fill="${f}" ${x}/>`;
+  const c = (x,y,r,f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+  const e = (x,y,rx,ry,f,a = 0) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" transform="rotate(${a} ${x} ${y})"/>`;
+  const l = (d,s,w = 2) => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-opacity="1" stroke-linecap="round"/>`;
+  const many = (pts,f) => pts.map(f).join("");
+  const G = "#5f9b43", DG = "#3c7434", LG = "#a9cf86", W = "#fffaf0", ST = "#8a6a3c";
+  const dish = p("M5 25h38c0 10-8 16-19 16S5 35 5 25z","#b8c6cf")+p("M17 41h14v2H17z","#9aabb6");
+  const heap = (f,bits = "") => p("M8 25c1-9 8-15 16-15s15 6 16 15z",f)+bits+dish;
+  const soup = (f,bits = "") => dish+e(24,25,19,5.500,f)+bits;
+  const spots = [[17,19],[24,14],[31,19],[24,21],[13,23],[35,23],[19,14.5],[29.500,14.5]];
+  const leaf = (x,y,s,a,f,v) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${p("M0 0c-9-5-10-17 0-26 10 9 9 21 0 26z",f)}${l("M0 5V-20M0-6l-5-5M0-6l5-5M0-13l-4-4M0-13l4-4",v,1.3)}</g>`;
+  const fish = (f,b,y = 24,s = 1) => `<g transform="translate(24 ${y}) scale(${s})">${p("M12 0l9-8v16z",f)}${p("M-20 0C-13-11 4-12 14 0 4 12-13 11-20 0z",f)}${p("M-18 2C-10 9 4 9 12 2 4 5-10 5-18 2z",b,'stroke="none"')}${c(-13,-2,1.6,"#222")}${l("M-7-6q4 6 0 12",b,1.5)}</g>`;
+  const nutHalf = (x,y,a,f) => `<g transform="translate(${x} ${y}) rotate(${a})">${p("M0-13c7 3 9 9 8 14-1 6-4 9-8 11-4-2-7-5-8-11-1-5 1-11 8-14z",f)}${l("M0-8v15M-4-3v8M4-3v8","#8f5a33",1.2)}</g>`;
+  const tops = (x,y) => l(`M${x} ${y}q-6-3-7-9M${x} ${y}v-11M${x} ${y}q6-3 7-9`,G,3);
+  const cube = (x,y,f,s,t) => p(`M${x} ${y}l10-5 10 5-10 5z`,t)+p(`M${x} ${y}v10l10 5V${y+5}z`,f)+p(`M${x+20} ${y}v10l-10 5V${y+5}z`,s);
+  return {
+    ragi:l("M24 45V26",G,3)+many([[-34,"M24 28C12 24 9 14 13 7"],[0,"M24 28C17 21 16 12 19 5"],[0,"M24 28C24 20 24 12 25 4"],[0,"M24 28C31 21 32 12 30 5"],[0,"M24 28C36 24 39 14 35 7"]],x => l(x[1],"#5c2c22",6)+l(x[1],"#a4604c",4)+`<path d="${x[1]}" fill="none" stroke="#5c2c22" stroke-width="4" stroke-dasharray=".8 3" stroke-opacity=".7"/>`),
+    rice:heap(W,many(spots,([x,y],i) => e(x,y,2.4,1,"#e9dfc8",i*40))),
+    oats:heap("#e3cda6",many(spots,([x,y],i) => e(x,y,3,2,"#c7a56f",i*35))),
+    sooji:heap("#f1dda6",many([...spots,[21,17.5],[27,17.500],[16,22],[32,22]],([x,y]) => `<circle cx="${x}" cy="${y}" r=".9" fill="#b8923f" stroke="none"/>`)),
+    dalia:heap("#cf9f5e",many(spots,([x,y],i) => `<path transform="rotate(${i*50} ${x} ${y})" d="M${x-2} ${y+1.500}l2-3.500 2 3.500z" fill="#9c6a30"/>`)),
+    poha:heap("#f4ead0",many(spots,([x,y],i) => e(x,y,3.6,2,"#fffaf0",i*50))),
+    bajra:l("M24 46V32",G,3)+l("M24 40q-8-2-10-9",G,3)+e(24,18,7,15,"#a49b80")+many([[21,8],[27,8],[19.500,13],[24,12],[28.500,13],[20,18],[25,18],[29,19],[19.500,23],[24,24],[28,25],[22,29],[26,30]],([x,y]) => c(x,y,1.700,"#c9c1a4")),
+    idli:e(24,37,20,5,"#b8c6cf")+e(17,31,12,6,W)+e(31,31,12,6,W)+e(24,23,13,7,W)+l("M16 21q8-4 16 0","#dfd3ba",1.500),
+    dosa:e(24,37,21,5,"#b8c6cf")+p("M4 31L38 13c6-1 8 7 3 10L11 38c-6 1-10-4-7-7z","#d99c4c")+e(40,18,3.500,5.500,"#f3cf8d",-25)+l("M13 31l5 3M20 27l5 3M27 23l5 3","#a86a22",1.500),
+    chapati:c(24,24,19,"#e3bd86")+many([[16,17,3],[29,14,2.500],[33,25,3.500],[22,29,3],[13,28,2],[27,36,2.500],[23,21,1.800]],([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#a86a35" stroke="none"/>`),
+    quinoa:heap("#dcc9a1",many(spots,([x,y]) => c(x,y,1.900,"#f5ead0"))),
+    moong:heap("#f2cf4a",many(spots,([x,y],i) => e(x,y,2.800,1.800,"#ffe88a",i*40))),
+    masoor:heap("#e8803f",many(spots,([x,y]) => c(x,y,2.500,"#f7a56d"))),
+    toor:soup("#e5b13a",l("M14 25q5-3 10 0t10 0","#fbe08a",2)+e(20,23.500,2,1.200,G,30)+e(29,26.500,2,1.200,G,-30)),
+    chana:many([[16,20],[32,19],[24,33]],([x,y]) => p(`M${x-9} ${y}c0-6 4-8 7-8l2-3 2 3c4 0 7 3 7 8s-4 9-9 9-9-4-9-9z`,"#dfb56f")+l(`M${x} ${y-7}q-1 6 0 10`,"#a87b35",1.300)),
+    rajma:`<g transform="rotate(-20 17 18)">${p("M5 18c0-7 6-10 12-9 7 0 12 3 12 9 0 5-5 7-8 4-2-2-5-2-7 0-4 3-9 1-9-4z","#8c3a35")}${l("M10 14q5-3 9-2","#c77d74",2)}</g><g transform="rotate(15 31 33)">${p("M19 33c0-7 6-10 12-9 7 0 12 3 12 9 0 5-5 7-8 4-2-2-5-2-7 0-4 3-9 1-9-4z","#a34a42")}${l("M24 29q5-3 9-2","#d9938a",2)}</g>`,
+    tofu:e(24,37,20,5,"#b8c6cf")+cube(14,17,"#f7eedb","#e2d3b5","#fffaf0"),
+    peas:p("M4 17c8 16 28 20 41 9-6 16-34 18-41-9z","#5f9b43")+many([[14,26],[21.500,30],[29.500,31],[37,29]],([x,y]) => c(x,y,4,"#9ccc5c"))+l("M4 17l-1-5",G,2.500),
+    pumpkin:e(24,28,20,14,"#e88a12")+e(24,28,13,14,"#f39a1e")+e(24,28,6,14,"#ffb347")+p("M22 15c0-5 1-8 5-10l3 3c-3 2-3 4-3 7z",ST),
+    sweetpotato:p("M3 30c4-10 14-15 24-16 9-1 15 0 18 2-2 7-9 15-19 19-10 3-20 2-23-5z","#c9603f")+l("M13 27l5 2M24 20l5 2M31 26l4 1M20 33l4-1","#8f3c25",1.500),
+    carrot:tops(32,16)+p("M27 13c5-2 10 3 8 8C29 31 18 39 7 43 11 31 17 19 27 13z","#f07d1c")+l("M24 21l4 3M18 28l4 3M29 27l2 2","#b9540a",1.500),
+    beetroot:tops(24,16)+p("M24 15c10 0 16 5 16 12 0 8-7 12-13 14-2 1-3 3-3 6 0-3-1-5-3-6C15 39 8 35 8 27c0-7 6-12 16-12z","#96184a")+l("M13 25q2-5 8-6","#cf5b88",2),
+    potato:p("M8 27c-1-9 7-16 17-16 10 0 17 6 16 15-1 8-8 13-17 13S9 35 8 27z","#dcbc76")+many([[17,21],[29,18],[34,28],[22,31]],([x,y]) => l(`M${x} ${y}q2 1.500 3 0`,"#94713a",1.800)),
+    bottlegourd:p("M28 6c5 0 6 4 5 8-1 4 0 6 3 10 5 8 0 19-11 20-12 1-18-9-14-18 3-6 9-7 12-12 1-3 1-8 5-8z","#b8d48a")+l("M29 6l2-4",ST,3)+l("M17 28q1-5 5-8","#e3f2c6",2.500),
+    ridgegourd:p("M36 5c5 1 7 5 5 10-4 11-15 22-29 29-4 1-7-2-6-6C11 25 23 10 36 5z","#7fa653")+l("M37 9C27 16 16 28 10 40M39 13C31 23 22 33 12 42M32 9C22 17 13 28 8 38","#4c7030",1.600)+l("M39 6l4-4",ST,3),
+    spinach:leaf(17,40,1.150,-24,"#4c9343","#bfe0a0")+leaf(31,40,1.150,24,"#3f7f3a","#bfe0a0")+leaf(24,43,1.350,0,"#58a24c","#d3ecb8"),
+    amaranth:leaf(16,41,1.100,-28,"#7c3557","#e58fb4")+leaf(32,41,1.100,28,"#7c3557","#e58fb4")+leaf(24,43,1.350,0,"#5f8f45","#d6437f"),
+    drumstickleaf:l("M24 45V8M24 36L9 27M24 36l15-9M24 24l-13-8M24 24l13-8",DG,1.800)+many([[24,6],[8,26],[14,24],[12,32],[18,35],[40,26],[34,24],[36,32],[30,35],[10,15],[16,13],[15,21],[38,15],[32,13],[33,21],[20,17],[28,17],[19,28],[29,28]],([x,y]) => e(x,y,3.300,2.600,"#63a64c",x < 24 ? 30 : -30)),
+    cauliflower:p("M5 25c0 13 9 19 19 19s19-6 19-19c-5 1-8 4-9 8-5-4-15-4-20 0-1-4-4-7-9-8z",G)+many([[14,24],[34,24],[18,16],[30,16],[24,12],[24,22],[19,30],[29,30]],([x,y]) => c(x,y,6.500,"#fbf4e0")),
+    broccoli:p("M19 28h10l2 15H17z","#a9cf7c")+many([[12,24],[36,24],[17,15],[31,15],[24,11],[20,24],[28,24]],([x,y]) => c(x,y,7,"#4f9440"))+l("M12 22h.1M20 13h.1M29 18h.1M35 22h.1M23 24h.1","#9bd083",2.500),
+    beans:p("M6 12c10 0 26 10 32 28-4-1-7-3-10-7C22 24 14 18 6 12z",G)+p("M14 6c12 2 25 13 29 29-4-2-6-4-9-8C28 18 22 12 14 6z","#7ab856")+l("M6 12l-3-2M14 6l-3-2",DG,2.500),
+    okra:p("M35 9l5 5C36 27 24 38 7 43 12 27 23 13 35 9z","#6d9c45")+l("M36 13C27 21 16 32 9 41M32 13C23 20 14 31 9 40","#3f6a28",1.500)+p("M33 8l7 7 3-4-6-6z",DG)+l("M41 7l3-4",DG,3),
+    tomato:p("M24 13c12-3 19 4 19 14 0 10-8 16-19 16S5 37 5 27c0-10 7-17 19-14z","#d9382b")+p("M24 14l-9-3 5 6-3 5 7-4 7 4-3-5 5-6-9 3z",G)+l("M24 13V6",DG,3)+l("M11 27q0-6 4-8","#f58a7c",2.500),
+    corn:p("M24 3c7 5 9 16 7 27l-7 9-7-9C15 19 17 8 24 3z","#f4c631")+l("M19 13h10M18 18h12M17.500 23h13M18 28h12M24 6v28M20.500 9v22M27.500 9v22","#b98812",1)+p("M24 45C12 42 8 32 9 20c7 5 13 14 15 25z",G)+p("M24 45c12-3 16-13 15-25-7 5-13 14-15 25z","#7ab856"),
+    cucumber:p("M8 40C2 34 8 26 17 17S36 3 41 8s-1 16-10 24-17 14-23 8z","#4d8a3c")+c(31,31,12,"#4d8a3c")+c(31,31,9.800,"#e2f2c4")+many([[31,26],[35.500,29],[34,35],[28,35],[26.500,29]],([x,y]) => e(x,y,1.200,2,"#fff",(x-31)*12)),
+    banana:p("M10 7l5-2c1 13 9 24 27 26l1 4C36 45 20 43 13 32 8 25 8 15 10 7z","#f3d03f")+p("M10 7l1-5 4 0 0 3z",ST)+p("M42 31l3 0 0 4-2 0z",ST)+l("M13 13c1 13 10 22 26 22","#c79d17",1.500),
+    apple:p("M24 14c8-5 18 0 18 11 0 9-7 19-13 19-2 0-3-1-5-1s-3 1-5 1C13 44 6 34 6 25c0-11 10-16 18-11z","#d8483a")+l("M24 14q0-6 3-10",ST,3)+p("M27 10c2-5 7-7 12-6-1 5-6 8-12 6z",G)+l("M11 26q0-6 4-8","#f5998c",2.500),
+    pear:p("M24 9c6 0 8 4 8 9 1 5 8 8 8 15 0 8-8 12-16 12S8 41 8 33c0-7 7-10 8-15 0-5 2-9 8-9z","#c3cc5a")+l("M24 9q0-4 3-7",ST,3)+p("M27 7c2-4 6-5 10-4-1 4-5 6-10 4z",G)+l("M14 34q0-5 4-8","#eef2ab",2.500),
+    papaya:p("M24 3c11 5 17 16 15 27-2 9-8 15-15 15S11 39 9 30C7 19 13 8 24 3z","#e9a23b")+p("M24 7c9 5 13 14 12 23-2 7-6 11-12 11s-10-4-12-11C11 21 15 12 24 7z","#f77f4a")+e(24,28,6,10,"#ffc48f")+many([[22,21],[26,23],[21.500,26],[26,28],[22,31],[25.500,34]],([x,y]) => c(x,y,1.700,"#332a2a")),
+    mango:p("M36 10c9 7 8 22-3 30-10 7-24 5-28-4-3-8 4-13 11-19C22 11 29 5 36 10z","#ffb02e")+p("M36 10c9 7 8 22-3 30-4 3-9 4-14 3 14-5 21-18 17-33z","#f07c3a",'stroke="none"')+l("M34 9q1-3 4-5",ST,3)+p("M33 8c-4-5-10-6-15-3 4 5 9 6 15 3z",G),
+    avocado:p("M24 3c7 0 9 7 11 14 2 5 6 9 5 16-1 8-8 12-16 12S9 41 8 33c-1-7 3-11 5-16 2-7 4-14 11-14z","#4d6b2c")+p("M24 7c5 0 7 6 8 11 2 5 5 9 4 14-1 7-6 9-12 9s-11-2-12-9c-1-5 2-9 4-14 1-5 3-11 8-11z","#dce58f")+c(24,31,7,"#8a5a34"),
+    chikoo:c(17,20,13,"#a9733f")+c(31,31,13,"#a9733f")+c(31,31,10.500,"#e0a868")+e(28.500,31,1.700,4.500,"#2d2220",12)+e(33.500,31,1.700,4.500,"#2d2220",-12)+l("M15 8l0-4",ST,3),
+    guava:c(17,19,13,"#b5cf62")+c(31,31,13,"#a5c256")+c(31,31,10.500,"#ffe0d2")+c(31,31,6.500,"#f58c8c")+many([[29,29],[33,29],[31,33],[28,32.500],[34,32.500]],([x,y]) => c(x,y,.9,"#fff3d6"))+l("M15 7l0-4",ST,3),
+    watermelon:p("M3 17c2 15 10 25 21 25s19-10 21-25z","#3f8a3e")+p("M6 17c2 12 9 21 18 21s16-9 18-21z","#eaf5d0")+p("M9 17c1 10 7 18 15 18s14-8 15-18z","#ee4f56")+many([[17,22],[24,21],[31,22],[20,28],[28,28]],([x,y]) => e(x,y,1.200,2,"#2b2020")),
+    orange:c(18,19,14,"#ff9420")+c(31,31,13,"#ff9420")+c(31,31,11,"#fff0d4")+many([0,60,120,180,240,300],a => `<path transform="rotate(${a} 31 31)" d="M31 29.500l-4-7.500q4-2.500 8 0z" fill="#ffab45"/>`)+p("M18 6c2-4 6-5 10-4-1 4-5 6-10 4z",G),
+    grapes:many([[14,18],[24,18],[34,18],[19,26],[29,26],[24,34]],([x,y]) => c(x,y,6,"#7a3f79")+l(`M${x-3} ${y-1}q1-2 3-2`,"#c390c2",1.500))+c(24,41,4.500,"#7a3f79")+l("M24 12V4",ST,3)+p("M25 9c3-6 10-7 15-4-3 6-9 8-15 4z",G),
+    pomegranate:p("M19 9l-3-6 5 2 3-3 3 3 5-2-3 6z","#b51e3c")+c(24,27,18,"#c42a46")+p("M24 14c8 0 13 6 13 13s-5 13-13 13-13-6-13-13 5-13 13-13z","#fbe3c8")+many([[19,20],[25,19],[30,22],[16,26],[22,26],[28,27],[33,28],[18,32],[24,33],[30,33]],([x,y]) => c(x,y,2.700,"#d3244b")),
+    blueberry:many([[15,19],[33,18],[24,32]],([x,y]) => c(x,y,10,"#4c5a9c")+p(`M${x} ${y-5}l1.500 3 3.500-.5-2 3 2 3-3.500-.5-1.500 3-1.500-3-3.500.5 2-3-2-3 3.500.5z`,"#2f3a70")),
+    strawberry:p("M24 45C13 38 5 27 8 18c3-7 11-7 16-4 5-3 13-3 16 4 3 9-5 20-16 27z","#e2394a")+p("M24 15l-12-4 5 7-2 4 9-4 9 4-2-4 5-7z",G)+l("M24 13V6",DG,3)+many([[15,25],[22,24],[30,25],[18,32],[26,31],[24,38]],([x,y]) => e(x,y,.9,1.500,"#ffe08a")),
+    dates:e(17,22,8,15,"#6f3b22",25)+e(32,27,8,15,"#83482b",-15)+l("M13 17q2-5 6-8M28 21q0-5 2-8M33 34q2-3 2-7","#b87a55",1.800)+l("M23 9l2-5M28 12l-1-6",ST,2.500),
+    egg:p("M24 4c9 0 17 14 17 24 0 10-7 16-17 16S7 38 7 28C7 18 15 4 24 4z",W)+c(24,28,9.500,"#f9b826")+l("M19 26q1-4 5-4","#ffe08a",2.500),
+    chicken:p("M30 6c9 0 14 7 12 15-2 9-12 13-20 13l-5 4-6-6 4-5C15 17 21 6 30 6z","#c9833f")+p("M15 30l5 5-6 5c1 4-4 6-6 3-3-1-2-6 2-6z",W)+l("M25 13q-4 4-5 9","#eeb67a",2.500),
+    mutton:p("M9 13C16 3 34 4 41 14c6 9 1 19-8 21-6 1-8 6-14 6-8 0-14-6-14-14 0-5 1-9 4-14z","#a24a3c")+p("M13 16c5-7 18-7 24 0 4 6 1 13-6 15-6 1-8 5-12 5-6 0-9-4-9-9 0-4 1-8 3-11z","#c96a58",'stroke="none"')+c(19,20,4.500,W)+c(19,20,1.800,"#d9a99b")+l("M29 15q5 3 4 9M23 30q4-4 9-4","#f0c0b0",2),
+    rohu:p("M16 17q6-9 17-7l-3 9z","#a5806a")+fish("#c9ab8e","#a5806a",25,1.100),
+    sardine:fish("#8da3b3","#dfe8ee",15,.85)+fish("#7c94a6","#dfe8ee",33,.85),
+    salmon:p("M5 31C7 18 20 8 41 9c3 9 0 21-8 26-9 5-24 4-28-4z","#f2805f")+l("M14 33q-1-9 8-17M23 35q-2-11 8-22M32 33q-1-9 5-18","#ffd0bd",2.500)+l("M6 32c5 7 19 8 27 3","#7d8b93",3),
+    prawn:l("M39 13C27 4 9 11 9 25c0 9 7 14 15 14","#8f3d22",13)+l("M39 13C27 4 9 11 9 25c0 9 7 14 15 14","#f58c66",11)+l("M29 5l-2 10M19 7l2 10M9 14l9 6M5 24l10 1M8 35l8-6","#b9502c",1.500)+p("M22 34l12-3-3 7 4 6-13-1z","#f58c66")+c(37,11,1.600,"#222")+l("M42 14q4 6 1 13M41 16q1 7-3 11","#b9502c",1.500),
+    curd:p("M6 21h36c2 12-5 22-18 22S4 33 6 21z","#b5653a")+e(24,20,20,6,"#cf8054")+e(24,20,16,4.200,W)+l("M16 20q4-3 8 0t7-1","#d9cdb4",1.500)+l("M10 30h28","#8c4524",1.500),
+    paneer:cube(3,17,"#f8efdb","#e6d8bb","#fffcf5")+cube(25,17,"#f8efdb","#e6d8bb","#fffcf5")+cube(14,28,"#f8efdb","#e6d8bb","#fffcf5"),
+    peanut:`<g transform="rotate(35 24 24)">${p("M24 2c8 0 11 6 10 12-1 4-3 6-3 9s3 5 4 10c1 7-3 13-11 13s-12-6-11-13c1-5 4-7 4-10s-2-5-3-9C13 8 16 2 24 2z","#d29a57")}${l("M20 8v6M28 8v6M24 6v7M19 32v7M29 32v7M24 30v10M24 18v6","#93622a",1.500)}</g>`,
+    almond:nutHalf(16,21,-20,"#c08050")+nutHalf(31,28,18,"#b06f42"),
+    cashew:l("M35 11C41 25 30 38 15 36","#a98550",15)+l("M35 11C41 25 30 38 15 36","#f0dcb2",13)+l("M36 13C39 23 31 32 19 32","#fff5dc",2.500),
+    walnut:c(24,25,18,"#a87a52")+l("M24 7v36","#6b4424",2.500)+l("M17 12q-6 4-2 9t-4 9q2 6 7 7M31 12q6 4 2 9t4 9q-2 6-7 7M20 18q-3 4 0 8t-1 9M28 18q3 4 0 8t1 9","#6b4424",1.700),
+    sesame:many([[14,12,-30],[27,10,20],[37,18,50],[10,25,10],[22,23,-50],[33,30,-20],[17,37,40],[29,41,80],[41,34,10]],([x,y,a]) => `<path transform="translate(${x} ${y}) rotate(${a})" d="M0-6c3 3 4 6 3 8-1 3-5 3-6 0-1-2 0-5 3-8z" fill="#ead8b0"/>`),
+    coconut:c(18,19,15,"#7a4a2b")+l("M8 13q8 2 10-8M7 24q12 0 18-12M12 30q9-3 15-10","#a87449",1.500)+e(30,31,15,12,"#7a4a2b",-15)+e(30,30,12.500,9.500,"#fffdf6",-15)+e(30,30.500,7.500,5,"#e6eee9",-15),
+    other:soup("#d9b7a4",l("M17 15q-3-3 0-6t0-6M24 15q-3-3 0-6t0-6M31 15q-3-3 0-6t0-6","#9a7f76",2))
+  };
+})();
+const pic = f => `<span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2c1318" stroke-opacity=".6" stroke-linejoin="round">${PICS[f?.id] || PICS.other}</g></svg></span>`;
+
+/* ---------- dates ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const at = s => new Date(s+"T12:00:00");
+const today = () => iso(new Date());
+const plus = (s,n) => { const d = at(s); d.setDate(d.getDate()+n); return iso(d); };
+const gap = (a,b) => Math.round((at(b)-at(a))/864e5);
+const nice = s => at(s).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+const goodDate = s => /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(at(s)) && iso(at(s)) === s;
+const age = (birth,D) => {
+  const b = at(birth), d = at(D);
+  const add = n => { const x = new Date(b.getFullYear(), b.getMonth()+n, 1, 12); x.setDate(Math.min(b.getDate(), new Date(x.getFullYear(), x.getMonth()+1, 0).getDate())); return iso(x); };
+  let m = (d.getFullYear()-b.getFullYear())*12 + d.getMonth()-b.getMonth();
+  if (add(m) > D) m--;
+  return {months:m, extra:gap(add(m),D), days:gap(birth,D)};
+};
+const plural = (n,w) => n+" "+w+(n===1?"":"s");
+const stage = m => m < 9 ? 0 : m < 12 ? 1 : 2;
+
+/* ---------- storage: one record per key, so nobody overwrites a whole list ----------
+   This one keeps the log in this browser. */
+const browser = {
+  pre: "first-foods/",
+  async all() {
+    const out = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k.startsWith(this.pre)) out[k.slice(this.pre.length)] = JSON.parse(localStorage.getItem(k));
+    }
+    return out;
+  },
+  async get(path) { return JSON.parse(localStorage.getItem(this.pre+path)); },
+  async put(path,data) {
+    const text = JSON.stringify(data);
+    localStorage.setItem(this.pre+path, text);
+    if (localStorage.getItem(this.pre+path) !== text) throw Error("not stored");
+  },
+  async del(path) { localStorage.removeItem(this.pre+path); }
+};
+/* ---------- shared storage: Firebase, used only on the family's web address ----------
+   Same four functions as "store". Every edit names the version it started from ("prev"), and the
+   database rules refuse it if someone else has changed the meal since, even for edits made offline. */
+const SHARED = !!window.FirebaseKit || /\.(web\.app|firebaseapp\.com)$/.test(location.hostname);
+const loadKit = async () => {
+  const from = "https://www.gstatic.com/firebasejs/13.5.1/firebase-";
+  const [A,U,D] = await Promise.all(["app","auth","firestore"].map(n => import(from+n+".js")));
+  const res = await fetch("/__/firebase/init.json"); if (!res.ok) throw Error("no project settings");
+  const app = A.initializeApp(await res.json()), auth = U.getAuth(app);
+  const db = D.initializeFirestore(app,{localCache:D.persistentLocalCache({tabManager:D.persistentMultipleTabManager()})});
+  const at = path => D.doc(db,"family","main",...path.split("/")), google = new U.GoogleAuthProvider();
+  google.setCustomParameters({prompt:"select_account"});
+  return {
+    onUser:cb => U.onAuthStateChanged(auth,cb),
+    signIn:() => matchMedia("(pointer:coarse)").matches ? U.signInWithRedirect(auth,google) : U.signInWithPopup(auth,google).catch(e => { if (e.code === "auth/popup-blocked") return U.signInWithRedirect(auth,google); if (!/popup-closed|cancelled-popup/.test(e.code)) throw e; }),
+    async signOut() { await U.signOut(auth); await D.terminate(db); await D.clearIndexedDbPersistence(db).catch(() => {}); location.reload(); },
+    watch:(kind,cb,bad) => D.onSnapshot(D.collection(db,"family","main",kind),{includeMetadataChanges:true},s => cb(s.docs.map(d => ({id:d.id,data:d.data(),pending:d.metadata.hasPendingWrites})),s.metadata.fromCache),bad),
+    set:(path,data) => D.setDoc(at(path),data),
+    del:path => D.deleteDoc(at(path))
+  };
+};
+const cloud = {
+  state:"connecting", kinds:["profile","meals","custom","hidden","cleared"], rows:{}, marked:{}, live:{}, flying:new Map(), slow:false, stops:[], seen:"",
+  async all() { return Object.assign({},...this.kinds.map(k => this.rows[k] || {})); },
+  async get(path) { return this.rows[path.split("/")[0]]?.[path] ?? null; },
+  put(path,data) { return this.send(path,() => this.kit.set(path,JSON.parse(JSON.stringify(data)))); },
+  del(path) { return this.send(path,() => this.kit.del(path)); },
+  /* Offline, Firebase keeps the change and sends it later, so don't wait for the answer. A late refusal is still reported. */
+  async send(path,go) {
+    const key = {}; let waiting = true, failed;
+    this.flying.set(key,path); this.status();
+    const sent = go().then(() => {},e => { failed = e; if (!waiting) this.late(); }).finally(() => { this.flying.delete(key); if (!this.flying.size) this.slow = false; this.status(); });
+    await Promise.race([sent,new Promise(r => setTimeout(r,this.slow || !navigator.onLine ? 150 : 2500))]);
+    waiting = false; if (this.flying.has(key)) this.slow = true;
+    if (failed) throw failed;
+  },
+  late() {
+    $("#fatal").hidden = false; $("#fatal").innerHTML = `<div class="wrap"><p><b>A change you made earlier wasn't saved.</b> Someone else changed or deleted the same entry first. Check the log, then make the change again if it's still needed.</p><button data-act="okay">OK</button></div>`;
+  },
+  status() {
+    const n = new Set([...this.flying.values(),...Object.values(this.marked).flat()]).size;
+    const t = this.state !== "ready" ? "Family food log" : !navigator.onLine ? (n ? `Offline: ${plural(n,"change")} waiting to sync` : "Offline: showing the last saved log") : n ? "Saving to the family log" : "Shared with your family: all changes saved";
+    if ($("#status").textContent !== t) $("#status").textContent = t;
+  },
+  go(state) { this.state = state; this.status(); load(); },
+  async start() {
+    try { this.kit = window.FirebaseKit || await loadKit(); } catch (e) { return this.go("error"); }
+    this.kit.onUser(u => {
+      this.stops.forEach(f => f()); this.stops = []; this.rows = {}; this.live = {}; this.marked = {}; this.who = u?.email || "";
+      if (!u) return this.go("signin");
+      this.go("connecting");
+      this.stops = this.kinds.map(k => this.kit.watch(k,(docs,cached) => {
+        this.rows[k] = Object.fromEntries(docs.map(d => [k+"/"+d.id,d.data])); this.marked[k] = docs.filter(d => d.pending).map(d => k+"/"+d.id); this.live[k] ||= !cached;
+        const ready = this.kinds.every(x => this.rows[x]) && (this.rows.profile["profile/main"] || this.live.profile);
+        this.state = ready ? "ready" : "connecting"; this.status();
+        const now = JSON.stringify([this.state,this.rows]); if (now !== this.seen) { this.seen = now; load(); }
+      },e => { this.stops.forEach(f => f()); this.stops = []; this.go(e.code === "permission-denied" ? "denied" : "error"); }));
+    });
+  },
+  gate() {
+    const v = {
+      connecting:["Opening the food log","If this takes long, check your signal. The first time on a phone needs a connection.",""],
+      signin:["Sign in to see her food log","Only the family's Google accounts can open it.",`<button class="main" data-act="signin">Sign in with Google</button>`],
+      denied:["This account can't open the log",`You're signed in as ${esc(this.who)}. Ask the person who set this up to add that address, or use another account.`,`<button class="main" data-act="signout">Use another account</button>`],
+      error:["The log couldn't be opened","Check your signal, then try again. Nothing has been changed.",`<button class="main" data-act="reload">Try again</button>`]
+    }[this.state];
+    return `<div class="hero"><div class="wrap"><div><h1>${v[0]}</h1><p>${v[1]}</p>${v[2]}<p class="err" id="gateerr" role="alert"></p></div></div></div>`;
+  }
+};
+const store = SHARED ? cloud : browser;
+const noStore = SHARED ? "The family log didn't accept this change." : "The browser refused to store it.";
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+
+/* ---------- rules ---------- */
+const build = rows => {
+  const S = {profile:null, meals:[], custom:[], hidden:{}, cleared:{}};
+  for (const [p,v] of Object.entries(rows)) {
+    const [c,id] = p.split("/");
+    if (c === "profile") S.profile = v;
+    else if (c === "meals") S.meals.push({...v,id});
+    else if (c === "custom") S.custom.push({...v,id});
+    else if (c === "hidden") S.hidden[id] = 1;
+    else if (c === "cleared") S.cleared[id] = v.at;
+  }
+  S.food = Object.fromEntries([...FOODS,...S.custom.map(c => ({also:"",cat:"custom",color:"#b9a0a6",iron:"",min:0,prep:null,risk:"",tip:"",...c,custom:true}))].map(f => [f.id,f]));
+  S.meals.sort((a,b) => (b.date||"").localeCompare(a.date||"") || b.created-a.created);
+  return S;
+};
+/* Days to stay with a new food before starting another. */
+const watch = f => f.allergen ? 3 : 2;
+const keyOf = f => f.allergen ? "g-"+f.allergen : f.id;
+/* For spacing allergens, an undated meal counts as given on the day it was entered, the latest it could have been.
+   For everything else it is an earlier food with no known day ("seen" holds real dates only). */
+const dayOf = m => m.date || iso(new Date(m.created));
+const derive = (S,D) => {
+  const food = {}, group = {}, paused = {};
+  let serious = false, lastReaction = "";
+  for (const m of S.meals) for (const id of m.foods) {
+    const f = S.food[id]; if (!f) continue;
+    const d = dayOf(m), k = keyOf(f);
+    for (const [o,x] of f.allergen ? [[food,id],[group,f.allergen]] : [[food,id]]) {
+      const r = o[x] ??= {n:0,first:d,seen:"",undated:false};
+      r.n++; if (d < r.first) r.first = d; if (!m.date) r.undated = true; else if (m.date > r.seen) r.seen = m.date;
+    }
+    if (m.reaction !== "none") {
+      if (d > lastReaction) lastReaction = d;
+      if (!(S.cleared[k] >= m.reactAt)) { paused[k] = m; if (m.reaction === "severe") serious = true; }
+    }
+  }
+  /* First tastes up to day D, oldest first. "hold" is the day the next new food may start, if that is still ahead. */
+  const intros = Object.entries(food).filter(([,r]) => r.first <= D).map(([id,r]) => ({f:S.food[id],first:r.first,undated:r.undated,until:plus(r.first,watch(S.food[id]))}))
+    .sort((a,b) => a.first.localeCompare(b.first) || b.undated-a.undated);
+  const open = intros.filter(i => i.until > D), hold = open.map(i => i.until).sort().at(-1) || "";
+  const holder = open.find(i => i.until === hold && !i.undated) || open.find(i => i.until === hold);
+  const current = open.filter(i => !i.undated).at(-1);
+  const plain = intros.length-1-intros.findLastIndex(i => i.f.allergen);
+  const ironLast = !!intros.filter(i => !i.f.allergen).at(-1)?.f.iron;
+  let block = "", from = "";
+  if (serious) block = "A serious reaction is logged. New allergens stay off until your doctor clears that food.";
+  else if (lastReaction && gap(lastReaction,D) < 7) { from = plus(lastReaction,7); block = "A reaction was logged recently."; }
+  return {food,group,paused,block,from,serious,hold,holder,current,plain,ironLast};
+};
+const suggest = (S,D,turn=0) => {
+  const A = age(S.profile.birth,D), X = derive(S,D);
+  if (A.days < 119) return {list:[],X,A,early:true};
+  const early = A.days < 180;
+  const tried = f => !!X.food[f.id];
+  const newAll = f => f.allergen && !X.group[f.allergen];
+  const base = FOODS.filter(f => (f.min <= 6 || A.months >= f.min) && !X.paused[keyOf(f)] && !S.hidden[f.id]);
+  const pool = base.filter(f => tried(f) && X.food[f.id].seen !== D);
+  const since = r => r.seen ? gap(r.seen,D) : 4;
+  const catN = {}; for (const id in X.food) { const c = S.food[id].cat; catN[c] = (catN[c]||0)+1; }
+  const score = f => (tried(f) ? Math.min(since(X.food[f.id]),6) : f.iron ? (X.ironLast ? -2 : 1) : 0)+(f.indian ? 1.5 : 0)-(catN[f.cat]||0)*.4;
+  const rank = l => [...l].sort((a,b) => score(b)-score(a));
+  const list = [];
+  const take = (l,why) => {
+    l = l.filter(f => !list.some(s => s.f === f || s.f.allergen && s.f.allergen === f.allergen));
+    if (l.length) { const f = l[turn % l.length]; list.push({f,why:why(f),isNew:!tried(f)}); }
+  };
+  /* One new food at a time: stay with the current one, or offer a single new one once its days are up. */
+  const c = X.current;
+  if (X.hold) { if (c) take(pool.filter(f => f === c.f),f => `Day ${gap(c.first,D)+1} of ${watch(f)} with this food`); }
+  else {
+    const fresh = base.filter(f => !tried(f));
+    const plain = rank(fresh.filter(f => !newAll(f) && (!early || f.first && !f.allergen)));
+    const all = early || X.block ? [] : Object.keys(ALLERGENS).map(a => rank(fresh.filter(f => f.allergen === a && newAll(f)))[0]).filter(Boolean);
+    take(X.plain >= 2 ? [...all,...plain] : [...plain,...all],f => newAll(f) ? "New allergen: "+ALLERGENS[f.allergen].toLowerCase() : f.iron ? "New food, with iron" : "New food");
+  }
+  take(rank(pool.filter(f => f.allergen && since(X.group[f.allergen]) >= 2)),f => "Keep "+ALLERGENS[f.allergen].toLowerCase()+" in her diet");
+  take(rank(pool.filter(f => f.iron)),f => f.iron === "animal" ? "Iron that absorbs well" : "Plant iron");
+  take(rank(pool.filter(f => /veg|fruit/.test(f.cat))),f => "Familiar "+(f.cat === "veg" ? "vegetable" : "fruit"));
+  for (let i = 0; list.length < 3 && i < 3; i++) take(rank(pool),() => "Worth repeating");
+  list.length = Math.min(list.length,3);
+  return {list,X,A,early};
+};
+
+/* ---------- views ---------- */
+let S, tab = "today", day = 0, turn = 0, q = "", filt = "all", F = null;
+const EMERGENCY = `<p><b>Get emergency help now</b> for trouble breathing, wheezing, swelling of the tongue or throat, a pale or floppy baby, or widespread hives with vomiting. In India call <b>112</b> or <b>108</b>.</p><p>Repeated vomiting 1 to 4 hours after a food also needs urgent care. For milder signs, stop that food and call her doctor before offering it again.</p>`;
+const names = m => m.foods.map(id => S.food[id]?.name || "Removed food").join(", ");
+const who = () => S.profile.name || "Your baby";
+const mealRow = m => `<li>${pic(S.food[m.foods[0]])}<div class="grow"><b>${esc(names(m))}</b><br><small>${m.date ? "" : "Tried, date not set. "}${esc([m.amount,m.texture,m.liked].filter(Boolean).join(", "))}${m.notes ? "<br>"+esc(m.notes) : ""}</small>${m.reaction !== "none" ? `<br><b class="err">${REACT[m.reaction]} reaction</b>` : ""}</div><button data-act="edit" data-v="${esc(m.id)}" aria-label="Edit ${esc(names(m))}">${m.date ? "Edit" : "Add date"}</button></li>`;
+const gapNote = X => !X.hold ? "She's ready for a new food. Offer just one, early in the day. Familiar foods can go alongside." :
+  `<b>Next new food from ${nice(X.hold)}.</b> `+(X.holder.undated ? `${esc(X.holder.f.name)} has no date, so this allows ${watch(X.holder.f)} days from when you added it. Add its date below if it was earlier.` : `Until then, stay with ${esc(X.holder.f.name.toLowerCase())} and foods she already knows.`);
+const pausedBox = X => {
+  const l = Object.entries(X.paused); if (!l.length) return "";
+  return `<div class="alert"><p><b>Paused after a reaction:</b> ${l.map(([k,m]) => esc(k.startsWith("g-") ? "all "+ALLERGENS[k.slice(2)].toLowerCase()+" foods" : S.food[k].name)).join(", ")}. These won't be suggested until you mark them as cleared by her doctor, on the food's page.</p>${EMERGENCY}</div>`;
+};
+const views = {
+  today() {
+    const T = today(), D = plus(T,day), R = suggest(S,D,turn), now = age(S.profile.birth,T);
+    const meals = S.meals.filter(m => m.date === T), undated = S.meals.filter(m => !m.date), X = derive(S,T);
+    return `<div class="hero"><div class="wrap"><div><h1>What next for ${esc(S.profile.name || "her plate")}?</h1>
+<p>${esc(who())} is ${plural(now.months,"month")}${now.extra ? " and "+plural(now.extra,"day") : ""} old and has tried ${plural(Object.keys(X.food).length,"food")}.</p>
+<div class="row"><button class="main" data-act="new">Log a meal</button><button data-act="setup">Birth date</button></div></div>
+<div class="thali" ${R.list.length ? "" : "hidden"}>${R.list.map(s => `<button class="bowl" data-act="food" data-v="${s.f.id}"><i style="--c:${s.f.color}"></i><b>${esc(s.f.name)}</b></button>`).join("")}</div></div></div>
+<section><div class="wrap">${pausedBox(X)}
+<div class="row between"><h2>Ideas</h2><div class="chips"><button data-act="day" data-v="0" aria-pressed="${!day}">Today</button><button data-act="day" data-v="1" aria-pressed="${!!day}">Tomorrow</button></div></div>
+${R.A.days < 119 ? `<p>It's too early for solids. Most babies are ready at around 6 months, when they can sit with support, hold their head steady and show interest in food.</p>` :
+`<p>${gapNote(R.X)}</p>
+<div class="sugs">${R.list.map(s => `<article class="sug"><div class="top"><div><span class="why">${esc(s.why)}</span><h3>${esc(s.f.name)}</h3></div>${pic(s.f)}</div><p>${esc(s.f.prep[stage(R.A.months)])}</p>${s.f.risk ? `<p class="small"><b>Choking.</b> ${esc(s.f.risk)}</p>` : ""}${s.why.startsWith("New allergen") ? `<p class="small">Start with a tiny taste, wait 10 minutes, then continue. Watch her for 2 hours.${s.f.id === "peanut" ? " "+esc(s.f.tip) : ""}</p>` : ""}${s.isNew ? `<p class="small">Stay with it for ${watch(s.f)} days before the next new food.</p>` : ""}<div class="row">${day ? "" : `<button class="main" data-act="new" data-v="${s.f.id}">Log it</button>`}<button data-act="food" data-v="${s.f.id}">Details</button></div></article>`).join("") || "<p>Nothing left to suggest for this day. Repeat a food she already does well with.</p>"}</div>
+<button data-act="more">Show other ideas</button>
+${R.early ? `<p>She reaches 180 days, the age WHO recommends for starting solids, on ${nice(plus(S.profile.birth,180))}. Until then this shows only foods she has had${R.X.hold ? "" : " and gentle first foods"}. Check with her doctor if you haven't already.</p>` : ""}
+${R.X.block && !R.X.hold ? `<p><b>Next new allergen:</b> ${R.X.from ? "from "+nice(R.X.from)+". " : ""}${R.X.block}</p>` : ""}`}
+</div></section>
+<section style="background:var(--tint)"><div class="wrap"><h2>Eaten today</h2>${meals.length ? `<ul class="meals">${meals.map(mealRow).join("")}</ul>` : "<p>Nothing logged yet today.</p>"}
+${undated.length ? `<h3>Dates to fill in</h3><p>Add these when you remember them. They help space out new foods.</p><ul class="meals">${undated.map(mealRow).join("")}</ul>` : ""}</div></section>
+<section><div class="wrap"><h2>Safety basics</h2><div class="two"><div><h3>Wait until 12 months</h3><p>Honey in any form, because of infant botulism. Cow's milk as a drink. Added salt and sugar are best left out, along with juice and tea.</p><h3>While she eats</h3><p>Sit her upright and stay within reach. Gagging is noisy and common. Choking is quiet: she can't cry or breathe, and needs infant first aid at once.</p></div><div class="alert"><h3>After a reaction</h3>${EMERGENCY}</div></div>
+<p class="small">General information that supports her doctor's advice and doesn't replace it. Sources: <a href="https://www.who.int/publications/i/item/9789240081864">WHO complementary feeding guideline</a>, <a href="https://www.espghan.org/dam/jcr%3Aea5c9b57-9315-44b7-b9a0-149511b96654/ESPGHAN%20Infant%20Feeding%20Campaign%20-%20Guidance%20Summary.pdf">ESPGHAN infant feeding summary</a>, <a href="https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/">NHS foods to avoid</a>, <a href="https://www.nhs.uk/baby/weaning-and-feeding/food-allergies-in-babies-and-young-children/">NHS food allergies in babies</a>, <a href="https://mcforms.mayo.edu/mc7200-mc7299/mc7243.pdf">Mayo Clinic on introducing allergens</a>.</p></div></section>`;
+  },
+  log() {
+    let last;
+    return `<section><div class="wrap"><div class="row between"><h1>Meal log</h1><button class="main" data-act="new">Log a meal</button></div>
+${S.meals.length ? S.meals.map(m => { const h = m.date === last ? "" : `${last === undefined ? "" : "</ul>"}<h3 class="day">${m.date ? nice(m.date) : "Date not set"}</h3><ul class="meals">`; last = m.date; return h+mealRow(m); }).join("")+"</ul>" : "<p>No meals yet. Your first entry will appear here.</p>"}
+<h3 class="day">Backup</h3><p>${SHARED ? "The log is kept online for the family. It's still worth saving a copy now and then." : "This draft lives in one browser, so clearing browser data erases it. Save a copy now and then."}</p><div class="row"><button data-act="backup">Download backup</button><button data-act="restore">Restore backup</button></div>${SHARED ? `<h3 class="day">Account</h3><p>Signed in as ${esc(cloud.who)}.</p><button data-act="signout">Sign out</button><p class="err" id="gateerr" role="alert"></p>` : ""}</div></section>`;
+  },
+  foods() {
+    const fs = [["all","All"],["tried","Tried"],["untried","Not tried"],["iron","Iron-rich"],["allergen","Allergens"],["hidden","Hidden"]];
+    return `<section><div class="wrap"><h1>Food guide</h1><input type="search" id="q" aria-label="Search foods" placeholder="Search, such as murungai or dal" value="${esc(q)}"><div class="chips">${fs.map(([k,n]) => `<button data-act="filt" data-v="${k}" aria-pressed="${filt === k}">${n}</button>`).join("")}</div><div id="list">${foodList()}</div></div></section>`;
+  },
+  progress() {
+    const T = today(), X = derive(S,T), A = age(S.profile.birth,T);
+    const week = [...Array(7)].map((_,i) => plus(T,i-6)), hit = d => S.meals.some(m => m.date === d && m.foods.some(id => S.food[id]?.iron));
+    const n = week.filter(hit).length;
+    const steps = [["Smooth","Around 6 months","Thick enough to stay on a spoon"],["Mashed","6 to 8 months","Fork-mashed, with no straining"],["Lumpy and finger foods","8 to 10 months","Soft pieces that squash between fingers"],["Family food","From 12 months","Chopped, before salt and chilli"]];
+    const now = A.months < 7 ? 0 : A.months < 8 ? 1 : A.months < 12 ? 2 : 3;
+    const recent = S.meals.filter(m => m.date && gap(m.date,T) < 14 && m.texture).map(m => TEXTURES.indexOf(m.texture)), top = Math.max(-1,...recent);
+    const advice = top < 0 ? "Log textures and this will compare them with her age." :
+      now === 0 ? (top === 0 ? "Strained food is fine for first tastes. Pumpkin and sweet potato mash smoothly without a mesh, so try skipping it next and making food a little thicker." : "She is past strained food. Keep making it a little thicker as she manages.") :
+      now === 1 ? (top < 2 ? "She is ready to try fork-mashed food without straining." : "Mashed food suits her age. Small soft lumps come next.") :
+      now === 2 ? (top < 3 ? "Offer soft lumps and finger foods now. Delaying lumps past 10 months can make them harder to accept." : "Lumps and finger foods suit her age. Keep the variety going.") :
+      (top < 3 ? "Move towards soft, chopped family food. Ask her doctor if she can't manage lumps." : "She can share most family meals, chopped and without added salt.");
+    return `<section><div class="wrap"><h1>${esc(who())} has tried ${plural(Object.keys(X.food).length,"food")}</h1>${pausedBox(X)}
+<div class="two"><div><h2>Variety</h2><div>${Object.entries(CATS).map(([c,l]) => { const all = FOODS.filter(f => f.cat === c), t = all.filter(f => X.food[f.id]).length; return `<div class="bar"><span>${l}</span><i style="--w:${t/all.length*100}%"></i><span>${t} of ${all.length}</span></div>`; }).join("")}</div></div>
+<div><h2>Iron foods on ${n} of the last 7 days</h2><div class="week">${week.map(d => `<div><i class="${hit(d) ? "on" : ""}">${hit(d) ? "Yes" : "–"}</i><small>${at(d).toLocaleDateString("en-IN",{weekday:"short"})}</small></div>`).join("")}</div><p>Aim for one every day. Iron stores from birth run low at around 6 months. WHO advises egg, fish or meat daily.</p></div></div>
+<h2>${Object.keys(X.group).length} of 9 allergens introduced</h2><div class="alls">${Object.entries(ALLERGENS).map(([k,l]) => { const g = X.group[k], p = X.paused["g-"+k]; return `<div class="${p ? "bad" : g ? "on" : ""}"><b>${l}</b><br><small>${p ? "Paused after a reaction" : g ? "Given "+plural(g.n,"time") : "Not yet"}</small></div>`; }).join("")}</div><p>Once an allergen goes well, keep offering it about twice a week.</p>
+<h2>Texture</h2><ol class="steps">${steps.map((s,i) => `<li class="${i === now ? "now" : ""}"><b>${s[0]}</b><br><small>${s[1]}${i === now ? " (her stage)" : ""}<br>${s[2]}</small></li>`).join("")}</ol><p>${advice}</p></div></section>`;
+  }
+};
+const foodList = () => {
+  const X = derive(S,today()), s = q.trim().toLowerCase();
+  const shows = {all:f => !S.hidden[f.id],tried:f => !S.hidden[f.id] && !!X.food[f.id],untried:f => !S.hidden[f.id] && !X.food[f.id],iron:f => !S.hidden[f.id] && !!f.iron,allergen:f => !S.hidden[f.id] && !!f.allergen,hidden:f => !!S.hidden[f.id]}[filt];
+  const l = Object.values(S.food).filter(f => (f.name+" "+f.also).toLowerCase().includes(s) && shows(f));
+  const count = `<p class="small" role="status" style="margin-bottom:10px">Showing ${l.length} of ${plural(Object.keys(S.food).length,"food")}</p>`;
+  return count+(l.length ? `<div class="foods">${l.map(f => `<button class="food" data-act="food" data-v="${esc(f.id)}">${pic(f)}<span><b>${esc(f.name)}</b><small>${[X.paused[keyOf(f)] ? "Paused" : X.food[f.id] ? "Given "+plural(X.food[f.id].n,"time") : "Not tried",f.iron && "Iron",f.allergen && ALLERGENS[f.allergen]].filter(Boolean).map(esc).join(", ")}</small></span></button>`).join("")}</div>` : "<p>No foods match. Clear the search or choose another filter.</p>");
+};
+/* Replacing HTML drops keyboard and VoiceOver focus, so put it back on the same control. */
+const spot = e => !e || e === document.body ? "" : e.id ? "#"+CSS.escape(e.id) : e.dataset.act ? `[data-act="${e.dataset.act}"]`+(e.dataset.v === undefined ? "" : `[data-v="${CSS.escape(e.dataset.v)}"]`) : "";
+const swap = (box,html) => {
+  const had = box.contains(document.activeElement), s = had && spot(document.activeElement);
+  box.innerHTML = html;
+  if (had) (s && box.querySelector(s) || box.querySelector("h1,button"))?.focus({preventScroll:true});
+};
+let opener = "";
+const refocus = () => {
+  if (dlg.open || document.activeElement !== document.body && document.activeElement?.isConnected) return;
+  const t = opener && $("#app").querySelector(opener) || $("#app h1"); if (!t) return;
+  if (t.tagName === "H1") t.tabIndex = -1; t.focus({preventScroll:true});
+};
+const render = () => {
+  document.querySelectorAll("nav button").forEach(b => b.dataset.v === tab ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
+  $("nav").hidden = !S.profile;
+  swap($("#app"),S.profile ? views[tab]() : "");
+};
+const load = async () => {
+  if (SHARED && cloud.state !== "ready") {
+    if (dlg.open) close();
+    S = null; $("nav").hidden = true; swap($("#app"),cloud.gate()); return false;
+  }
+  try { S = build(await store.all()); if (!SHARED) $("#fatal").hidden = true; }
+  catch (e) { $("#fatal").hidden = false; $("#fatal").textContent = "The saved log couldn't be read, so nothing is shown. Your entries have not been changed. Try reloading, or check that this browser allows sites to save data."; $("nav").hidden = true; return false; }
+  if (S.profile && $("#setup")?.dataset.first) close();
+  render(); refocus();
+  if (!S.profile && !dlg.open) openSetup();
+  return true;
+};
+
+/* ---------- dialogs ---------- */
+const dlg = $("#dlg");
+const show = html => {
+  if (!dlg.open) opener = spot(document.activeElement);
+  dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
+  const t = dlg.querySelector("h2"); t.id = "dlgtitle"; t.tabIndex = -1; t.focus();
+};
+const close = () => { dlg.close(); F = null; refocus(); };
+const snap = () => JSON.stringify([F.foods,F.dates,F.amount,F.texture,F.liked,F.reaction,F.notes,F.q]);
+const leave = () => {
+  if (!F || snap() === F.start) return close();
+  $("#fbtns").hidden = true; $("#fask").hidden = false; $("#fask button").focus();
+};
+let toastT;
+const toast = (msg,undo) => {
+  const t = $("#toast"); t.innerHTML = `<span>${esc(msg)}</span>`;
+  if (undo) { const b = document.createElement("button"); b.textContent = "Undo"; b.onclick = () => { t.hidden = true; undo(); }; t.append(b); }
+  t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, undo ? 9000 : 4000);
+};
+const opts = (name,list,val) => `<div class="opt">${list.map(([v,l]) => `<label><input type="radio" name="${name}" value="${esc(v)}" ${v === val ? "checked" : ""}><span>${esc(l)}</span></label>`).join("")}</div>`;
+const same = l => l.map(x => [x,x]);
+const pickList = () => {
+  const s = F.q.trim().toLowerCase(), used = []; S.meals.forEach(m => m.foods.forEach(id => S.food[id] && !used.includes(id) && used.push(id)));
+  const all = [...new Set([...used,...Object.keys(S.food)])].map(id => S.food[id]);
+  const l = s ? all.filter(f => (f.name+" "+f.also).toLowerCase().includes(s)) : all;
+  const show = [...new Set([...F.foods.map(id => S.food[id]).filter(Boolean),...l.slice(0,8)])];
+  return `<div class="chips">${show.map(f => `<button type="button" class="pick" data-act="pick" data-v="${esc(f.id)}" aria-pressed="${F.foods.includes(f.id)}">${pic(f)}${esc(f.name)}</button>`).join("")}${s && !all.some(f => f.name.toLowerCase() === s) ? `<button type="button" data-act="addfood">Add "${esc(F.q.trim())}"</button>` : ""}</div>${F.adding ? `<div class="alert"><label class="l" for="ca">Does "${esc(F.adding)}" contain an allergen?</label><select id="ca"><option value="">None of these</option>${Object.entries(ALLERGENS).map(([k,l]) => `<option value="${k}">${l}</option>`).join("")}</select><div class="row" style="margin-top:10px"><button type="button" class="main" data-act="savefood">Add food</button></div></div>` : ""}`;
+};
+const formNotes = () => {
+  const D = [...F.dates].sort().find(d => goodDate(d) && d <= today()) || today(), A = age(S.profile.birth,D), fs = F.foods.map(id => S.food[id]).filter(Boolean), X = derive(S,D), out = [];
+  if (A.months < 12 && fs.some(f => /honey|shahad|\bthen\b/i.test(f.name))) out.push("<b>No honey before 12 months.</b> It can cause infant botulism. If she has had some, call her doctor.");
+  if (A.months < 12 && fs.some(f => f.custom && /milk|paal|doodh/i.test(f.name))) out.push("Cow's milk isn't suitable as a main drink before 12 months. Small amounts in cooking are fine.");
+  if (!F.old) for (const f of fs) if (X.paused[keyOf(f)]) out.push(`<b>${esc(f.name)} is paused after a reaction.</b> Speak to her doctor before giving it again.`);
+  if (!F.old) {
+    const fresh = fs.filter(f => !X.food[f.id]);
+    if (fresh.length > 1) out.push(`<b>${fresh.map(f => esc(f.name)).join(" and ")} are both new.</b> If she reacts, you won't know which one caused it.`);
+    else if (fresh.length && X.hold) out.push(`<b>${esc(X.holder.f.name)} is still being watched until ${nice(X.hold)}.</b> You can log ${esc(fresh[0].name.toLowerCase())}, but a reaction would be harder to trace.`);
+  }
+  return out.length ? `<div class="alert">${out.map(o => `<p>${o}</p>`).join("")}</div>` : "";
+};
+const dayList = () => {
+  const T = today(), week = [...Array(7)].map((_,i) => plus(T,-i)).filter(d => d >= S.profile.birth);
+  const name = d => d === T ? "Today" : d === plus(T,-1) ? "Yesterday" : nice(d);
+  return `<div class="chips">${[...new Set([...week,...F.dates])].sort().reverse().map(d => `<button type="button" data-act="pickday" data-v="${d}" aria-pressed="${F.dates.includes(d)}">${name(d)}</button>`).join("")}<button type="button" data-act="otherday" aria-expanded="${!!F.other}" aria-controls="earlier">Other day</button></div>`;
+};
+const setDays = l => { F.dates = l.sort(); F.touched = true; swap($("#days"),dayList()); $("#fnotes").innerHTML = formNotes(); saveLabel(); };
+const saveLabel = () => { $("#fsave").textContent = F.dates.length > 1 ? `Save ${F.dates.length} meals` : "Save meal"; };
+const openForm = (m,pre) => {
+  const last = S.meals.find(x => x.texture);
+  F = m ? {...m,foods:[...m.foods],dates:m.date ? [m.date] : [],old:m,touched:true} : {id:uid(),foods:pre ? [pre] : [],dates:[today()],amount:"A taste",texture:last?.texture || "Strained",liked:"",reaction:"none",notes:""};
+  F.q = ""; F.adding = ""; F.ids = {}; F.done = []; F.many = !m?.date;
+  show(`<form id="mealform" novalidate><div class="row between"><h2>${m ? "Edit meal" : "Log a meal"}</h2><button type="button" data-act="close">Cancel</button></div>
+<div><label class="l" for="fq">What did she eat?</label><input type="search" id="fq" placeholder="Search or type a new food" autocomplete="off"><div id="picks" style="margin-top:10px">${pickList()}</div><div id="fnotes">${formNotes()}</div></div>
+<fieldset><legend>Any reaction?</legend>${opts("reaction",Object.entries(REACT),F.reaction)}</fieldset>
+<div class="alert" id="redflags" ${F.reaction === "none" ? "hidden" : ""}>${EMERGENCY}</div>
+<fieldset><legend>How much?</legend>${opts("amount",same(AMOUNTS),F.amount)}</fieldset>
+<fieldset><legend>Texture</legend>${opts("texture",same(TEXTURES),F.texture)}</fieldset>
+<fieldset><legend>Did she like it?</legend>${opts("liked",same(LIKED),F.liked)}</fieldset>
+${F.many ? `<fieldset><legend>Which days?</legend><p class="small">Choose every day she had this. Each day is saved as its own meal.</p><div id="days" style="margin-top:8px">${dayList()}</div><div id="earlier" style="margin-top:10px" hidden><label class="l" for="fdate">Choose the day</label><input type="date" id="fdate" min="${S.profile.birth}" max="${today()}"></div></fieldset>` : `<div><label class="l" for="fdate">Date</label><input type="date" id="fdate" value="${esc(F.dates[0])}" min="${S.profile.birth}" max="${today()}"></div>`}
+<div><label class="l" for="fnote">Notes</label><textarea id="fnote" rows="2" maxlength="500" placeholder="How you cooked it, what you noticed">${esc(F.notes)}</textarea></div>
+<div class="foot"><p id="ferr" class="err" role="alert"></p><div class="row" id="fbtns"><button class="main" id="fsave">Save meal</button>${m ? `<button type="button" data-act="del">Delete</button>` : ""}</div><div id="fask" role="group" aria-labelledby="fasq" hidden><p id="fasq"><b>${m ? "Discard your changes?" : "Discard this meal?"}</b></p><div class="row" style="margin-top:8px"><button type="button" data-act="stay">Keep editing</button><button type="button" data-act="discard" class="err">Discard</button></div></div></div></form>`);
+  F.start = snap();
+};
+/* A half-typed date reads as empty, so without this it would be saved as "no date". */
+const unfinished = i => { if (!i?.validity.badInput) return false; i.focus(); return true; };
+const saveMeal = async () => {
+  const err = t => { $("#ferr").textContent = t; };
+  err("");
+  if (!$("#earlier")?.hidden && unfinished($("#fdate"))) return err("Finish the date or clear it.");
+  if (!F.foods.length) return err("Choose at least one food.");
+  const dates = F.touched ? [...F.dates].sort() : [today()], o = F.old, now = Date.now(), btn = $("#fsave");
+  if (dates.some(d => d ? !goodDate(d) || d > today() || d < S.profile.birth : !o || o.date)) return err("Choose a date between her birth and today.");
+  if (!dates.length) { if (!o) return err("Choose at least one day."); dates.push(""); }
+  if (dates.length > 1 && F.reaction !== "none") return err("Choose only the day she reacted, and save that first. Then log the other days without a reaction.");
+  const rec = {foods:F.foods,amount:F.amount,texture:F.texture,liked:F.liked,reaction:F.reaction,notes:F.notes.trim(),
+    reactAt:o && o.reaction === F.reaction && o.foods.join() === F.foods.join() ? o.reactAt : now};
+  btn.disabled = true;
+  try {
+    /* The first day keeps the opened meal's record. Ids are kept, so trying again never makes duplicates. */
+    for (const [i,date] of dates.entries()) {
+      if (F.done.includes(date)) continue;
+      const id = F.ids[date] ??= F.used ? uid() : (F.used = true, F.id), edit = o && id === o.id;
+      if (edit) { const cur = await store.get("meals/"+id); if (cur?.rev !== o.rev) { btn.disabled = false; return err("Someone changed or deleted this meal while you had it open. Cancel, then open it again to see the latest version."); } }
+      await store.put("meals/"+id,{...rec,prev:edit ? o.rev : "",date,created:edit ? o.created : now+i,rev:uid()});
+      F.done.push(date);
+    }
+  } catch (e) {
+    btn.disabled = false; const n = F.done.length; if (n) await load();
+    return err(n ? `Only ${n} of ${dates.length} days were saved. Your entry is still here, so try again to save the rest.` : "Not saved. "+noStore+" Your entry is still here, so try again.");
+  }
+  const n = dates.length;
+  const bad = rec.reaction !== "none"; close(); await load();
+  if (bad) show(`<div class="stack"><h2>Reaction saved</h2><p>The foods in this meal, and others with the same allergen, are now paused.</p><div class="alert">${EMERGENCY}</div><button class="main" data-act="close">Close</button></div>`);
+  else toast(n > 1 ? n+" meals saved" : "Meal saved");
+};
+const openFood = id => {
+  const f = S.food[id], X = derive(S,today()), r = X.food[id], p = X.paused[keyOf(f)], s = stage(age(S.profile.birth,today()).months);
+  show(`<div class="stack"><div class="row between"><h2>${esc(f.name)}</h2><button data-act="close">Close</button></div><div class="top" style="justify-content:start">${pic(f).replace("pic","pic big")}${f.also ? `<p class="small">${esc(f.also)}</p>` : ""}</div>
+${p ? `<div class="alert"><p><b>Paused:</b> ${esc(REACT[p.reaction].toLowerCase())} reaction logged ${p.date ? "on "+nice(p.date) : "with no date"}.</p>${EMERGENCY}<button data-act="clear" data-v="${esc(id)}">Her doctor cleared this</button></div>` : ""}
+<p>${r ? "Given "+plural(r.n,"time")+"." : `Not tried yet. When you start it, wait ${watch(f)} days before the next new food.`}${f.min > 6 ? ` Best from about ${f.min} months.` : ""}</p>
+${f.prep ? `<ol class="steps">${["6 to 8 months","9 to 11 months","12 months and up"].map((l,i) => `<li class="${i === s ? "now" : ""}"><b>${l}</b><br>${esc(f.prep[i])}</li>`).join("")}</ol>
+<p><b>Choking:</b> ${esc(f.risk || "Low when soft and served as described.")}</p>` : "<p>You added this food, so there is no serving advice for it. It won't be suggested.</p>"}
+${f.allergen ? `<p><b>Allergen:</b> ${ALLERGENS[f.allergen]}. Start with a tiny taste and watch her for 2 hours.</p>` : ""}
+${f.iron ? `<p><b>Iron:</b> ${f.iron === "animal" ? "a source her body absorbs well." : "plant iron. Serve with a vitamin C food to absorb more."}</p>` : ""}
+${f.tip ? `<p>${esc(f.tip)}</p>` : ""}
+<div class="row">${p ? "" : `<button class="main" data-act="new" data-v="${esc(id)}">Log it</button>`}<button data-act="hide" data-v="${esc(id)}">${S.hidden[id] ? "Show in suggestions" : "We don't serve this"}</button></div><p class="err" id="ferr" role="alert"></p></div>`);
+};
+const openSetup = () => {
+  const P = S.profile, st = P ? null : window.START;
+  show(`<form id="setup" novalidate ${P ? "" : 'data-first="1"'}><h2>${P ? "Baby's details" : "Set up her food log"}</h2>${P ? "" : "<p>Check these details. Nothing is saved until you press Start.</p>"}
+<div><label class="l" for="sbirth">Birth date</label><input type="date" id="sbirth" max="${today()}" value="${esc(P?.birth || st?.birth || "")}"></div>
+<div><label class="l" for="sname">Name (optional)</label><input type="text" id="sname" maxlength="40" value="${esc(P?.name || "")}"></div>
+${st ? `<fieldset><legend>Foods already tried</legend><p class="small">Leave a date empty if you don't remember it. Untick anything she hasn't had.</p>${st.tried.map((t,i) => `<div class="row" style="margin-top:10px"><label style="flex:1 1 150px"><input type="checkbox" id="sc${i}" checked> ${esc(S.food[t.food].name)}</label><input type="date" id="sd${i}" aria-label="Date for ${esc(S.food[t.food].name)}" style="flex:1 1 150px" max="${today()}" value="${esc(t.date)}"></div>`).join("")}</fieldset>` : ""}
+<div class="foot"><p id="ferr" class="err" role="alert"></p><div class="row"><button class="main">${P ? "Save" : "Start"}</button>${P ? `<button type="button" data-act="close">Cancel</button>` : `<button type="button" data-act="restore">Restore backup</button>`}</div></div></form>`);
+};
+const saveSetup = async () => {
+  const birth = $("#sbirth").value, err = t => { $("#ferr").textContent = t; }, first = !S.profile, rows = [];
+  if (!goodDate(birth) || birth > today()) return err("Enter her birth date.");
+  if (first) for (const [i,t] of (window.START?.tried || []).entries()) if ($("#sc"+i).checked) {
+    if (unfinished($("#sd"+i))) return err(`Finish the date for ${S.food[t.food].name.toLowerCase()} or clear it.`);
+    const d = $("#sd"+i).value;
+    if (d && (d < birth || d > today())) return err("Food dates must be between her birth and today.");
+    rows.push(["meals/start-"+t.food,{foods:[t.food],date:d,amount:"",texture:t.food === "egg" ? "Smooth, not strained" : "Strained",liked:"",reaction:"none",notes:"",created:Date.now()+i,reactAt:0,prev:"",rev:uid()}]);
+  }
+  try { for (const r of rows) if (!await store.get(r[0])) await store.put(...r); await store.put("profile/main",{birth,name:$("#sname").value.trim()}); }
+  catch (e) { return err("Not saved. "+noStore+" Try again."); }
+  close(); await load();
+};
+
+/* ---------- events ---------- */
+const attempt = async (fn,msg) => { try { await fn(); } catch (e) { const t = "Not saved. "+noStore; if (dlg.open && $("#ferr")) $("#ferr").textContent = t; else toast(t); return; } if (dlg.open) close(); await load(); if (msg) toast(msg); };
+const act = {
+  signin() { cloud.kit.signIn().catch(() => { $("#gateerr").textContent = "Google sign-in didn't finish. Try again."; }); },
+  signout() {
+    if (cloud.flying.size || Object.values(cloud.marked).flat().length) { $("#gateerr").textContent = "Some changes haven't synced yet. Connect to the internet first, or they'll be lost."; return; }
+    cloud.kit.signOut();
+  },
+  reload() { location.reload(); },
+  okay() { $("#fatal").hidden = true; },
+  tab(v) { tab = v; render(); scrollTo(0,0); },
+  day(v) { day = +v; turn = 0; render(); },
+  more() { turn++; render(); },
+  filt(v) { filt = v; render(); },
+  new(v) { openForm(null,v); },
+  edit(v) { openForm(S.meals.find(m => m.id === v)); },
+  food: openFood, setup: openSetup, close: leave, discard: close,
+  stay() { $("#fask").hidden = true; $("#fbtns").hidden = false; $("#fsave").focus(); },
+  pick(v) { F.foods = F.foods.includes(v) ? F.foods.filter(x => x !== v) : [...F.foods,v]; swap($("#picks"),pickList()); $("#fnotes").innerHTML = formNotes(); },
+  pickday(v) { setDays(F.dates.includes(v) ? F.dates.filter(d => d !== v) : [...F.dates,v]); },
+  otherday() {
+    F.other = !F.other; $("#earlier").hidden = !F.other; swap($("#days"),dayList());
+    if (F.other) { const d = $("#fdate"); d.focus(); try { d.showPicker(); } catch (e) { /* no pop-up calendar here: the field itself still works */ } }
+  },
+  addfood() { F.adding = F.q.trim(); swap($("#picks"),pickList()); $("#ca").focus(); },
+  async savefood() {
+    const id = "own-"+uid(), rec = {name:F.adding.slice(0,60),allergen:$("#ca").value};
+    try { await store.put("custom/"+id,rec); } catch (e) { $("#ferr").textContent = "Not saved. "+noStore; return; }
+    await load(); F.foods.push(id); F.adding = ""; F.q = ""; $("#fq").value = ""; swap($("#picks"),pickList()); $("#fq").focus(); $("#fnotes").innerHTML = formNotes();
+  },
+  async del(v,b) {
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = F.old.reaction === "none" ? "Tap again to delete" : "Delete, and end this pause?"; return; }
+    const {id,old} = F, {id:_,...rec} = old;
+    await attempt(() => store.del("meals/"+id));
+    if (!S.meals.some(m => m.id === id)) toast("Meal deleted",() => attempt(() => store.put("meals/"+id,{...rec,prev:""}),"Meal restored"));
+  },
+  hide(v) { attempt(() => S.hidden[v] ? store.del("hidden/"+v) : store.put("hidden/"+v,{on:1}), S.hidden[v] ? "Food is back in suggestions" : "Food hidden from suggestions"); },
+  clear(v,b) {
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to confirm her doctor said it's safe"; return; }
+    attempt(() => store.put("cleared/"+keyOf(S.food[v]),{at:Date.now()}),"Marked as cleared");
+  },
+  async backup() {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({app:"first-foods",rows:await store.all()},null,1)],{type:"application/json"}));
+    a.download = "first-foods-"+today()+".json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href),5000);
+  },
+  restore() { $("#restore").click(); }
+};
+document.addEventListener("click",e => { const b = e.target.closest("[data-act]"); if (b) act[b.dataset.act](b.dataset.v,b); });
+document.addEventListener("submit",e => { e.preventDefault(); e.target.id === "setup" ? saveSetup() : saveMeal(); });
+document.addEventListener("input",e => {
+  const t = e.target;
+  if (t.id === "q") { q = t.value; swap($("#list"),foodList()); }
+  if (!F) return;
+  if (t.id === "fq") { F.q = t.value; F.adding = ""; swap($("#picks"),pickList()); }
+  if (t.id === "fdate" && !F.many) { F.dates = [t.value]; F.touched = true; $("#fnotes").innerHTML = formNotes(); }
+  if (t.id === "fnote") F.notes = t.value;
+  if (t.type === "radio") { F[t.name] = t.value; if (t.name === "reaction") $("#redflags").hidden = t.value === "none"; }
+});
+/* "change", not "input": a half-typed date must not add a day. */
+document.addEventListener("change",e => {
+  const v = e.target.value; if (!F?.many || e.target.id !== "fdate" || !v) return;
+  if (!goodDate(v) || v > today() || v < S.profile.birth) { $("#ferr").textContent = "Choose a day between her birth and today."; return; }
+  $("#ferr").textContent = ""; e.target.value = ""; F.other = false; $("#earlier").hidden = true;
+  setDays([...new Set([...F.dates,v])]); $(`#days [data-v="${v}"]`).focus();
+});
+document.addEventListener("keydown",e => { if (e.key === "Enter" && e.target.id === "fq") e.preventDefault(); });
+dlg.addEventListener("cancel",e => { e.preventDefault(); if (S?.profile) leave(); });
+dlg.addEventListener("keydown",e => { if (e.key === "Escape") { e.preventDefault(); if (S.profile) leave(); } });
+document.addEventListener("touchstart",() => {},{passive:true}); // lets iPhone show the pressed look
+$("#restore").addEventListener("change",async e => {
+  const file = e.target.files[0]; e.target.value = ""; if (!file) return;
+  try {
+    const j = JSON.parse(await file.text()), rows = Object.entries(j.rows);
+    if (j.app !== "first-foods" || !goodDate(j.rows["profile/main"]?.birth)) throw 0;
+    for (const [k,v] of rows) if (!/^(profile|meals|custom|hidden|cleared)\/[\w-]+$/.test(k) || !v || typeof v !== "object" || k.startsWith("meals/") && (!Array.isArray(v.foods) || !REACT[v.reaction] || v.date && !goodDate(v.date))) throw 0;
+    for (const [k,v] of rows) if (!(k in await store.all())) await store.put(k,k.startsWith("meals/") ? {...v,rev:v.rev || uid(),prev:""} : v);
+  } catch (x) { await load(); return toast("That backup couldn't be restored in full. Existing entries were not changed."); }
+  if (dlg.open) close(); await load(); toast("Backup restored. Existing entries were kept.");
+});
+addEventListener("storage",e => { if (SHARED) return; if (!e.key || e.key.startsWith(store.pre)) load(); });
+let seen = today(); document.addEventListener("visibilitychange",() => { if (!document.hidden && today() !== seen && S) { seen = today(); render(); } });
+window.FirstFoods = {FOODS,PICS,build,derive,suggest,keyOf,age,plus,gap}; // for tests
+if (SHARED) {
+  /* Sign-in works without extra setup only on the firebaseapp.com address, so send people there. */
+  if (/^[^.]+\.web\.app$/.test(location.hostname) && !location.hostname.includes("--")) location.replace("https://"+location.hostname.replace(".web.app",".firebaseapp.com")+location.hash);
+  else { cloud.go("connecting"); cloud.start(); }
+  for (const t of ["online","offline"]) addEventListener(t,() => cloud.status());
+  if (!window.FirebaseKit) navigator.serviceWorker?.register("/sw.js").catch(() => {});
+} else {
+  /* my-data.js only pre-fills the first screen, and is never published. */
+  const s = document.createElement("script"); s.src = "my-data.js"; s.onload = s.onerror = () => load(); document.head.append(s);
+}
+}
+</script>
+</body>
+</html>

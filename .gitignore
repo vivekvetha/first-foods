@@ -1,0 +1,11 @@
+# Private: your family's details
+my-data.js
+firestore.rules
+first-foods-*.json
+
+# Made by the build and by Firebase
+public/
+.firebase/
+.firebaserc
+*-debug.log
+node_modules/

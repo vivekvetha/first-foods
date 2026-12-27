@@ -1,0 +1,15 @@
+{
+  "firestore": { "database": "(default)", "location": "asia-south1", "rules": "firestore.rules" },
+  "hosting": {
+    "public": "public",
+    "predeploy": ["node tools/build.js"],
+    "headers": [
+      { "source": "**", "headers": [
+        { "key": "Cache-Control", "value": "no-cache" },
+        { "key": "X-Robots-Tag", "value": "noindex" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer-when-downgrade" }
+      ] }
+    ]
+  }
+}
