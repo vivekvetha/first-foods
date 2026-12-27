@@ -20,6 +20,7 @@ window.shareCheck = async () => {
     ok("a stranger is turned away", /can't open the log/.test(x.q("#app").innerText) && x.q("nav").hidden && !x.q("#setup"));
     const out = await open(null);
     ok("signed out shows only the sign-in button", !!out.q('[data-act="signin"]') && out.q("nav").hidden && !out.q("#setup"));
+    ok("sign-in explains what is stored and who sees it", /birth date/.test(out.q("#app").innerText) && /stored online/.test(out.q("#app").innerText) && /can see/.test(out.q("#app").innerText));
     out.next = "b@test"; out.click("signin"); await W(200); ok("signing in opens the log", !!out.q("#setup"), out.q("#app").innerText.slice(0,80));
     const a = await open("a@test"); ok("first person is asked for the birth date", !!a.q("#setup"));
     const d = new Date(); d.setDate(d.getDate()-200); a.q("#sbirth").value = d.toISOString().slice(0,10); a.q("#setup").requestSubmit(); await W(300);

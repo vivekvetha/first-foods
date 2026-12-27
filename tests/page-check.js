@@ -55,6 +55,13 @@ window.pageCheck = async () => {
     const sick = meals().find(x => x.reaction === "severe").id; click("edit",sick); click("del"); click("del"); await W(250); ok("delete works", !meals().some(x => x.id === sick)); q("#toast button").click(); await W(250); ok("undo works", meals().some(x => x.id === sick));
     click("new",undefined,".hero"); type("#fq","Honey"); click("addfood"); click("savefood"); await W(250); ok("honey warns", /No honey/.test(q("#fnotes").innerText)); click("close"); ok("cancel asks before discarding", !q("#fask").hidden); click("discard");
 
+    /* emergency help, honesty about the notes, and button weight */
+    const full = () => (q("#app").innerText.match(/Get emergency help now/g) || []).length, calls = s => ["112","108"].every(n => { const a = q(s+' a[href="tel:'+n+'"]'); return a && a.offsetParent && a.getBoundingClientRect().height >= 43.9; });
+    click("tab","today","nav"); ok("full emergency text appears once on Today", full() === 1, full()); ok("emergency numbers can be tapped", calls("#app"));
+    ok("Today has one or two strong buttons", qa("#app button.main").length >= 1 && qa("#app button.main").length <= 2, qa("#app button.main").length); ok("Today says the notes aren't reviewed", /not been reviewed by a doctor or dietitian/.test(q("#app").innerText));
+    for (const t of ["today","progress"]) { click("tab",t,"nav"); const b = q('#app .alert [data-act="help"]'); ok(t+": the pause note links to emergency help", !!b); if (b) { b.focus(); b.click(); ok(t+": help opens with numbers to tap", q("#dlg").open && calls("#dlg")); click("close",undefined,"#dlg"); ok(t+": focus returns after help", active() === "help:"); } }
+    ok("Progress doesn't repeat the emergency text", full() === 0, full()); click("tab","foods","nav"); click("food","rice"); ok("a food's page says the notes aren't reviewed", /not been reviewed by a doctor or dietitian/.test(q("#dlg").innerText)); click("close",undefined,"#dlg"); click("tab","today","nav");
+
     /* food filters: each must show exactly the foods it names */
     click("tab","foods","nav"); click("food","oats"); click("hide","oats"); await W(250); click("tab","foods","nav");
     const had = new Set(meals().flatMap(x => x.foods)), F = FirstFoods.FOODS, own = keys("custom/").map(k => ({id:k.split("/")[2],iron:"",...JSON.parse(localStorage[k])})), everyFood = [...F,...own];
@@ -78,7 +85,7 @@ window.pageCheck = async () => {
       for (const e of root.querySelectorAll("*")) {
         if (!seen(e)) continue; const s = getComputedStyle(e), b = e.getBoundingClientRect(), text = [...e.childNodes].some(x => x.nodeType === 3 && x.data.trim());
         if (text && !e.closest(".bowl")) { const big = parseFloat(s.fontSize) >= 24 || +s.fontWeight >= 700 && parseFloat(s.fontSize) >= 18.6, c = ratio(rgb(s.color),bgOf(e)); if (c < (big ? 3 : 4.5)) o.low.push(e.textContent.trim().slice(0,20)+" "+c.toFixed(1)); if (parseFloat(s.fontSize) < 11) o.small.push(e.textContent.slice(0,20)); }
-        if (e.matches("button,.opt span,input:not([type=radio])") && (b.width < 43.9 || b.height < 43.9)) o.tiny.push((e.innerText || e.id)+" "+Math.round(b.width)+"x"+Math.round(b.height));
+        if (e.matches("button,a.call,.opt span,input:not([type=radio])") && (b.width < 43.9 || b.height < 43.9)) o.tiny.push((e.innerText || e.id)+" "+Math.round(b.width)+"x"+Math.round(b.height));
         if (e.matches("button,h1,h2,h3,p,small,.opt span") && e.scrollWidth > e.clientWidth+2 && s.display !== "inline") o.cut.push(e.textContent.slice(0,20));
         if (e.matches("button,input,textarea,select") && !(e.innerText || e.getAttribute("aria-label") || e.labels?.length)) o.noname.push(e.id || e.outerHTML.slice(0,40));
       }
@@ -93,7 +100,8 @@ window.pageCheck = async () => {
       if (!size) { f("text contrast","low"); f("text at least 11px","small"); f("controls at least 44px","tiny"); f("every control has a name","noname"); }
     };
     const root = document.documentElement;
-    root.style.colorScheme = "light"; await every("light"); root.style.colorScheme = "dark"; await every("dark"); root.style.colorScheme = "";
+    root.style.colorScheme = "light"; await every("light"); root.style.colorScheme = "dark"; await every("dark");
+    ok("dark: top strip stays dark", lum(rgb(getComputedStyle(q(".draft")).backgroundColor)) < .1); click("new",undefined,".hero"); { const s = getComputedStyle(q("#dlg")), c = ratio(rgb(s.borderTopColor),rgb(s.backgroundColor)); ok("dark: pop-ups have a visible edge", parseFloat(s.borderTopWidth) >= 1 && c >= 3, s.borderTopWidth+" "+c.toFixed(1)); } click("close"); root.style.colorScheme = "";
     root.style.fontSize = "32px"; ok("text doubles at 200%", parseFloat(getComputedStyle(document.body).fontSize) >= 33); await every("200% text",true); root.style.fontSize = "";
     click("tab","foods","nav"); const f = q('[data-act="filt"][data-v="iron"]'); f.focus(); f.click(); ok("focus stays on a filter", active() === "filt:iron");
     click("tab","today","nav"); const lb = q('.hero [data-act="new"]'); lb.focus(); lb.click(); ok("pop-up is named and focused", active() === "dlgtitle" && !!document.getElementById(q("#dlg").getAttribute("aria-labelledby")));

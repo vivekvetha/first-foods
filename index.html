@@ -27,13 +27,14 @@ button,input,select,textarea{font:inherit;font-size:1rem;color:inherit}
 button{cursor:pointer;min-height:44px;border:1.5px solid var(--edge);background:var(--bg);border-radius:12px;padding:8px 16px;font-weight:600}
 button.main{background:var(--beet);color:var(--onbeet);border-color:var(--beet)}
 button.link{background:none;border:0;padding:8px 0;color:var(--beet);text-decoration:underline;text-underline-offset:3px}
-button:active,.opt label:active span{transform:scale(.96);filter:brightness(.88)}
+a.call{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1.5px solid var(--red);border-radius:12px;background:var(--bg);color:var(--red);font-weight:700;text-decoration:none}
+button:active,a.call:active,.opt label:active span{transform:scale(.96);filter:brightness(.88)}
 @media(hover:hover){button:hover{border-color:var(--ink)}}
 h1:focus,h2:focus{outline:0}
 :focus-visible{outline:3px solid var(--beet);outline-offset:2px}
 input[type=text],input[type=search],input[type=date],select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--edge);border-radius:12px;background:var(--bg)}
 small,.small{font-size:0.9375rem;color:var(--soft)}
-.draft{background:var(--ink);color:var(--bg);font-size:0.875rem;padding:calc(6px + env(safe-area-inset-top)) 0 6px}
+.draft{background:#2c1318;color:#fff;font-size:0.875rem;padding:calc(6px + env(safe-area-inset-top)) 0 6px}
 .hero{background:var(--hero);color:var(--heroink)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:20px 40px;align-items:center;padding-block:28px}
 .hero p{margin:12px 0 18px;font-size:1.125rem}
@@ -63,7 +64,7 @@ section{padding:28px 0}section>.wrap>*+*{margin-top:16px}
 .week{display:grid;grid-template-columns:repeat(auto-fit,minmax(2.6rem,1fr));gap:6px;text-align:center}.week i{display:grid;place-items:center;aspect-ratio:1;max-height:60px;width:100%;border-radius:12px;background:var(--tint);font-style:normal;font-weight:700}.week .on{background:var(--beet);color:var(--onbeet)}
 .alls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.375rem),1fr));gap:10px}.alls div{border:1.5px solid var(--edge);border-radius:14px;padding:10px 14px}.alls .on{background:var(--tint);border-color:var(--hero)}.alls .bad{background:var(--warn)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.375rem),1fr));gap:10px;padding:0;list-style:none}.steps li{background:var(--tint);border-radius:14px;padding:12px 14px}.steps .now{background:var(--hero);color:var(--heroink)}.steps .now small{color:inherit}
-dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);width:min(600px,calc(100vw - 20px));max-height:92dvh;padding:22px;overflow:auto}
+dialog{border:2px solid light-dark(transparent,var(--edge));border-radius:20px;background:var(--bg);color:var(--ink);width:min(600px,calc(100vw - 20px));max-height:92dvh;padding:22px;overflow:auto}
 dialog::backdrop{background:#1d1013b0}dialog form>*+*,dialog .stack>*+*{margin-top:16px}
 fieldset{border:0;padding:0;margin:0}legend,label.l{font-weight:700;padding:0;margin-bottom:6px;display:block}
 .opt{display:flex;flex-wrap:wrap;gap:8px}.opt label{position:relative;cursor:pointer}.opt input{position:absolute;opacity:0;inset:0}.opt span{display:block;padding:9px 14px;min-height:44px;border:1.5px solid var(--edge);border-radius:12px}.opt input:checked+span{background:var(--tint);border-color:var(--beet);box-shadow:inset 0 0 0 1px var(--beet);color:var(--ink);font-weight:700}.opt input:focus-visible+span{outline:3px solid var(--beet);outline-offset:2px}
@@ -354,7 +355,7 @@ const cloud = {
   gate() {
     const v = {
       connecting:["Opening the food log","If this takes long, check your signal. The first time on a phone needs a connection.",""],
-      signin:["Sign in to see her food log","Only the family's Google accounts can open it.",`<button class="main" data-act="signin">Sign in with Google</button>`],
+      signin:["Sign in to see her food log","Her name, birth date, meals, reactions and notes are stored online in Google Firebase.</p><p>Only the Google accounts this family has added can see or change them.",`<button class="main" data-act="signin">Sign in with Google</button>`],
       denied:["This account can't open the log",`You're signed in as ${esc(this.who)}. Ask the person who set this up to add that address, or use another account.`,`<button class="main" data-act="signout">Use another account</button>`],
       error:["The log couldn't be opened","Check your signal, then try again. Nothing has been changed.",`<button class="main" data-act="reload">Try again</button>`]
     }[this.state];
@@ -450,7 +451,8 @@ const suggest = (S,D,turn=0) => {
 
 /* ---------- views ---------- */
 let S, tab = "today", day = 0, turn = 0, q = "", filt = "all", F = null;
-const EMERGENCY = `<p><b>Get emergency help now</b> for trouble breathing, wheezing, swelling of the tongue or throat, a pale or floppy baby, or widespread hives with vomiting. In India call <b>112</b> or <b>108</b>.</p><p>Repeated vomiting 1 to 4 hours after a food also needs urgent care. For milder signs, stop that food and call her doctor before offering it again.</p>`;
+const EMERGENCY = `<p><b>Get emergency help now</b> for trouble breathing, wheezing, swelling of the tongue or throat, a pale or floppy baby, or widespread hives with vomiting. In India, call 112 or 108.</p><p class="row"><a class="call" href="tel:112">Call 112</a><a class="call" href="tel:108">Call 108</a></p><p>Repeated vomiting 1 to 4 hours after a food also needs urgent care. For milder signs, stop that food and call her doctor before offering it again.</p>`;
+const UNREVIEWED = "The food notes here were drafted with AI and have not been reviewed by a doctor or dietitian. Check with her doctor if you're unsure.";
 const names = m => m.foods.map(id => S.food[id]?.name || "Removed food").join(", ");
 const who = () => S.profile.name || "Your baby";
 const mealRow = m => `<li>${pic(S.food[m.foods[0]])}<div class="grow"><b>${esc(names(m))}</b><br><small>${m.date ? "" : "Tried, date not set. "}${esc([m.amount,m.texture,m.liked].filter(Boolean).join(", "))}${m.notes ? "<br>"+esc(m.notes) : ""}</small>${m.reaction !== "none" ? `<br><b class="err">${REACT[m.reaction]} reaction</b>` : ""}</div><button data-act="edit" data-v="${esc(m.id)}" aria-label="Edit ${esc(names(m))}">${m.date ? "Edit" : "Add date"}</button></li>`;
@@ -458,7 +460,7 @@ const gapNote = X => !X.hold ? "She's ready for a new food. Offer just one, earl
   `<b>Next new food from ${nice(X.hold)}.</b> `+(X.holder.undated ? `${esc(X.holder.f.name)} has no date, so this allows ${watch(X.holder.f)} days from when you added it. Add its date below if it was earlier.` : `Until then, stay with ${esc(X.holder.f.name.toLowerCase())} and foods she already knows.`);
 const pausedBox = X => {
   const l = Object.entries(X.paused); if (!l.length) return "";
-  return `<div class="alert"><p><b>Paused after a reaction:</b> ${l.map(([k,m]) => esc(k.startsWith("g-") ? "all "+ALLERGENS[k.slice(2)].toLowerCase()+" foods" : S.food[k].name)).join(", ")}. These won't be suggested until you mark them as cleared by her doctor, on the food's page.</p>${EMERGENCY}</div>`;
+  return `<div class="alert"><p><b>Paused after a reaction:</b> ${l.map(([k,m]) => esc(k.startsWith("g-") ? "all "+ALLERGENS[k.slice(2)].toLowerCase()+" foods" : S.food[k].name)).join(", ")}. These won't be suggested until you mark them as cleared by her doctor, on the food's page.</p><button data-act="help" style="margin-top:10px">Emergency help</button></div>`;
 };
 const views = {
   today() {
@@ -472,7 +474,7 @@ const views = {
 <div class="row between"><h2>Ideas</h2><div class="chips"><button data-act="day" data-v="0" aria-pressed="${!day}">Today</button><button data-act="day" data-v="1" aria-pressed="${!!day}">Tomorrow</button></div></div>
 ${R.A.days < 119 ? `<p>It's too early for solids. Most babies are ready at around 6 months, when they can sit with support, hold their head steady and show interest in food.</p>` :
 `<p>${gapNote(R.X)}</p>
-<div class="sugs">${R.list.map(s => `<article class="sug"><div class="top"><div><span class="why">${esc(s.why)}</span><h3>${esc(s.f.name)}</h3></div>${pic(s.f)}</div><p>${esc(s.f.prep[stage(R.A.months)])}</p>${s.f.risk ? `<p class="small"><b>Choking.</b> ${esc(s.f.risk)}</p>` : ""}${s.why.startsWith("New allergen") ? `<p class="small">Start with a tiny taste, wait 10 minutes, then continue. Watch her for 2 hours.${s.f.id === "peanut" ? " "+esc(s.f.tip) : ""}</p>` : ""}${s.isNew ? `<p class="small">Stay with it for ${watch(s.f)} days before the next new food.</p>` : ""}<div class="row">${day ? "" : `<button class="main" data-act="new" data-v="${s.f.id}">Log it</button>`}<button data-act="food" data-v="${s.f.id}">Details</button></div></article>`).join("") || "<p>Nothing left to suggest for this day. Repeat a food she already does well with.</p>"}</div>
+<div class="sugs">${R.list.map(s => `<article class="sug"><div class="top"><div><span class="why">${esc(s.why)}</span><h3>${esc(s.f.name)}</h3></div>${pic(s.f)}</div><p>${esc(s.f.prep[stage(R.A.months)])}</p>${s.f.risk ? `<p class="small"><b>Choking.</b> ${esc(s.f.risk)}</p>` : ""}${s.why.startsWith("New allergen") ? `<p class="small">Start with a tiny taste, wait 10 minutes, then continue. Watch her for 2 hours.${s.f.id === "peanut" ? " "+esc(s.f.tip) : ""}</p>` : ""}${s.isNew ? `<p class="small">Stay with it for ${watch(s.f)} days before the next new food.</p>` : ""}<div class="row">${day ? "" : `<button data-act="new" data-v="${s.f.id}">Log it</button>`}<button data-act="food" data-v="${s.f.id}">Details</button></div></article>`).join("") || "<p>Nothing left to suggest for this day. Repeat a food she already does well with.</p>"}</div>
 <button data-act="more">Show other ideas</button>
 ${R.early ? `<p>She reaches 180 days, the age WHO recommends for starting solids, on ${nice(plus(S.profile.birth,180))}. Until then this shows only foods she has had${R.X.hold ? "" : " and gentle first foods"}. Check with her doctor if you haven't already.</p>` : ""}
 ${R.X.block && !R.X.hold ? `<p><b>Next new allergen:</b> ${R.X.from ? "from "+nice(R.X.from)+". " : ""}${R.X.block}</p>` : ""}`}
@@ -480,6 +482,7 @@ ${R.X.block && !R.X.hold ? `<p><b>Next new allergen:</b> ${R.X.from ? "from "+ni
 <section style="background:var(--tint)"><div class="wrap"><h2>Eaten today</h2>${meals.length ? `<ul class="meals">${meals.map(mealRow).join("")}</ul>` : "<p>Nothing logged yet today.</p>"}
 ${undated.length ? `<h3>Dates to fill in</h3><p>Add these when you remember them. They help space out new foods.</p><ul class="meals">${undated.map(mealRow).join("")}</ul>` : ""}</div></section>
 <section><div class="wrap"><h2>Safety basics</h2><div class="two"><div><h3>Wait until 12 months</h3><p>Honey in any form, because of infant botulism. Cow's milk as a drink. Added salt and sugar are best left out, along with juice and tea.</p><h3>While she eats</h3><p>Sit her upright and stay within reach. Gagging is noisy and common. Choking is quiet: she can't cry or breathe, and needs infant first aid at once.</p></div><div class="alert"><h3>After a reaction</h3>${EMERGENCY}</div></div>
+<p><b>About these notes.</b> ${UNREVIEWED}</p>
 <p class="small">General information that supports her doctor's advice and doesn't replace it. Sources: <a href="https://www.who.int/publications/i/item/9789240081864">WHO complementary feeding guideline</a>, <a href="https://www.espghan.org/dam/jcr%3Aea5c9b57-9315-44b7-b9a0-149511b96654/ESPGHAN%20Infant%20Feeding%20Campaign%20-%20Guidance%20Summary.pdf">ESPGHAN infant feeding summary</a>, <a href="https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/">NHS foods to avoid</a>, <a href="https://www.nhs.uk/baby/weaning-and-feeding/food-allergies-in-babies-and-young-children/">NHS food allergies in babies</a>, <a href="https://mcforms.mayo.edu/mc7200-mc7299/mc7243.pdf">Mayo Clinic on introducing allergens</a>.</p></div></section>`;
   },
   log() {
@@ -650,7 +653,7 @@ const openFood = id => {
 ${p ? `<div class="alert"><p><b>Paused:</b> ${esc(REACT[p.reaction].toLowerCase())} reaction logged ${p.date ? "on "+nice(p.date) : "with no date"}.</p>${EMERGENCY}<button data-act="clear" data-v="${esc(id)}">Her doctor cleared this</button></div>` : ""}
 <p>${r ? "Given "+plural(r.n,"time")+"." : `Not tried yet. When you start it, wait ${watch(f)} days before the next new food.`}${f.min > 6 ? ` Best from about ${f.min} months.` : ""}</p>
 ${f.prep ? `<ol class="steps">${["6 to 8 months","9 to 11 months","12 months and up"].map((l,i) => `<li class="${i === s ? "now" : ""}"><b>${l}</b><br>${esc(f.prep[i])}</li>`).join("")}</ol>
-<p><b>Choking:</b> ${esc(f.risk || "Low when soft and served as described.")}</p>` : "<p>You added this food, so there is no serving advice for it. It won't be suggested.</p>"}
+<p><b>Choking:</b> ${esc(f.risk || "Low when soft and served as described.")}</p><p class="small">${UNREVIEWED}</p>` : "<p>You added this food, so there is no serving advice for it. It won't be suggested.</p>"}
 ${f.allergen ? `<p><b>Allergen:</b> ${ALLERGENS[f.allergen]}. Start with a tiny taste and watch her for 2 hours.</p>` : ""}
 ${f.iron ? `<p><b>Iron:</b> ${f.iron === "animal" ? "a source her body absorbs well." : "plant iron. Serve with a vitamin C food to absorb more."}</p>` : ""}
 ${f.tip ? `<p>${esc(f.tip)}</p>` : ""}
@@ -687,6 +690,7 @@ const act = {
     cloud.kit.signOut();
   },
   reload() { location.reload(); },
+  help() { show(`<div class="stack"><div class="row between"><h2>Emergency help</h2><button data-act="close">Close</button></div><div class="alert">${EMERGENCY}</div></div>`); },
   okay() { $("#fatal").hidden = true; },
   tab(v) { tab = v; render(); scrollTo(0,0); },
   day(v) { day = +v; turn = 0; render(); },
